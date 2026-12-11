@@ -1103,7 +1103,9 @@
       const opt = optionFor(l, state.date);
       lines.push((i + 1) + '. ' + l.name + ' · ' + l.area);
       if(opt){
-        lines.push('   객실: ' + kindText(opt, state.mode).kind);
+        let kind = kindText(opt, state.mode).kind;
+        if(opt.kind === 'mix') kind = '서로 다른 타입 1실씩 · ' + shortName(opt.rooms[0].name) + ' + ' + shortName(opt.rooms[1].name);
+        lines.push('   객실: ' + kind);
         lines.push('   추가금: ' + (opt.cost === 0 ? '0원 (무료)' : won(opt.cost)));
       }else{
         lines.push('   객실: 이 날짜 예약 불가');

@@ -193,6 +193,58 @@
   .gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
   .gal button .more{position:absolute;inset:0;background:rgba(15,47,79,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 
+  /* ---------- free / voucher / conditions ---------- */
+  .vbar{
+    display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;
+    background:#eef6ff;border:1px solid #cfe3fb;border-radius:11px;padding:9px 11px;margin-top:10px
+  }
+  .vbar .v{display:inline-flex;align-items:baseline;gap:5px;font-size:13px;font-weight:800;color:#123a63;letter-spacing:-.2px}
+  .vbar .v em{font-style:normal;font-size:11px;font-weight:700;color:#4d7fb5}
+  .vbar .vn{font-size:11px;color:#4a5a6a;line-height:1.45;flex:1 1 180px;min-width:0}
+
+  .chiprow{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+  .chip.tgl{flex-direction:row;align-items:center;gap:6px;min-width:0;padding:8px 13px}
+  .chip.tgl span{margin-top:0;font-size:10.5px}
+  .chip.free.on{border-color:var(--green);background:#e7f6ee;color:#0f6b49}
+  .chip.free.on span{color:#19805c}
+  .chip.fav.on{border-color:#d1476b;background:#fdeef3;color:#a3233f}
+  .chip.fav.on span{color:#b8465f}
+
+  .bdg.free{background:#127a53;color:#fff}
+  .cost.free strong{color:var(--green)}
+
+  .conds{display:grid;grid-template-columns:1fr;gap:5px;margin-top:9px}
+  @media(min-width:520px){.conds{grid-template-columns:1fr 1fr}}
+  .cond{display:flex;gap:6px;align-items:baseline;font-size:11.5px;line-height:1.35;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-width:0}
+  .cond b{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#5c6b7a}
+  .cond span{color:#28405a;font-weight:700;overflow-wrap:anywhere;min-width:0}
+  .cond.free{background:#eaf7f0;border-color:#c8e8d7}
+  .cond.free span{color:#0f6b49}
+
+  .btn.favbtn{flex:0 0 auto;min-width:66px}
+  .btn.favbtn.on{background:#fdeef3;border-color:#f0c2cf;color:#a3233f}
+
+  /* ---------- favourites bar ---------- */
+  .favbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;
+    background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(16,32,48,.12);
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)
+  }
+  body.hasfav .favbar{display:block}
+  .favbar-in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .favcnt{font-size:12.5px;font-weight:800;color:#a3233f;flex:1 1 110px;min-width:0}
+  .favcnt b{font-size:14.5px}
+  .fb{
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;
+    font-size:12.5px;font-weight:800;color:#33506e;cursor:pointer;white-space:nowrap
+  }
+  .fb.on{background:#fdeef3;border-color:#f0c2cf;color:#a3233f}
+  .fb.main{background:#fee500;border-color:#fee500;color:#3c1e1e}
+  body.hasfav .wrap{padding-bottom:160px}
+  body.hasfav .topbtn{bottom:80px}
+  body.hasfav .toast{bottom:98px}
+
   /* ---------- table view ---------- */
   .tblwrap{overflow:hidden}
   table.cmp{width:100%;border-collapse:collapse;font-size:11.5px}
@@ -304,6 +356,8 @@
       <button data-mode="one">4인 1실 <small>한 방에 4명</small></button>
     </div>
 
+    <div class="vbar" id="vbar"></div>
+
     <div class="chips" id="quickChips"></div>
 
     <div class="rowsep"></div>
@@ -318,6 +372,11 @@
       <label class="toggle"><input type="checkbox" id="cookChk"> 취사 가능만</label>
       <label class="toggle" id="min4Wrap"><input type="checkbox" id="min4Chk" checked> 4인 이상 객실만</label>
       <label class="toggle"><input type="checkbox" id="closedChk"> 예약 불가 숙소도 보기</label>
+    </div>
+
+    <div class="chiprow">
+      <button type="button" class="chip tgl free" id="freeChip" aria-pressed="false">추가금 0원만<span>무료 숙소</span></button>
+      <button type="button" class="chip tgl fav" id="favChip" aria-pressed="false">❤️ 찜한 곳만<span>없음</span></button>
     </div>
   </section>
 
@@ -337,6 +396,9 @@
     <h3>계산 방식 · 읽는 법</h3>
     <ul>
       <li><b>이용권</b>이 기본 숙박비를 커버하므로, 위 금액은 <b>실제로 더 내는 추가금</b>입니다. 해피한 달력에 표시되는 금액이 ‘객실 추가요금(1박)’입니다.</li>
+      <li><b>이용권 차감</b>은 1박 기준입니다 — <b>2인실 방 2개</b> 모드는 1박에 <b>2박</b>, <b>4인 1실</b> 모드는 1박에 <b>1박</b>이 차감됩니다(상단 파란 안내 배지).</li>
+      <li><b>무료 0원</b>은 그 날짜 달력의 객실 추가요금이 0원이라는 뜻이고, 카드의 <b>결제·인원추가·예약 조건</b>은 객실 상세의 원문을 짧게 줄인 것입니다.</li>
+      <li><b>찜</b>과 <b>카톡 요약</b>은 이 브라우저에만 저장됩니다(localStorage). 찜한 숙소가 있으면 화면 아래에 요약 복사 바가 뜨고, ‘카톡 요약 복사’는 현재 날짜·모드 기준 금액과 숙소별 링크를 복사합니다.</li>
       <li><b>2인실 방 2개</b> 모드 = 2인 기준 객실 2개 값. <b>같은 타입 2실</b>은 해피한 예약 화면에서 방개수 2로 견적이 잡히는 경우만 가능 표시(재고 1실이면 불가). 같은 타입 2실이 안 되면 <b>서로 다른 타입 1실씩</b> 조합으로 계산합니다.</li>
       <li><b>4인 1실</b> 모드 = 한 객실에 4명. 기준인원 초과분은 1인 1박당 인원추가금으로 더했습니다.</li>
       <li>요금은 <b>1박 기준</b>입니다. 일요일 입실은 주중 요금, 토요일 입실은 주말 요금이 적용됩니다(사이트 달력 기준).</li>
@@ -353,6 +415,15 @@
 </div>
 
 <button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲ 위로</button>
+
+<!-- 찜한 숙소 바 -->
+<div class="favbar" id="favbar" role="region" aria-label="찜한 숙소">
+  <div class="favbar-in">
+    <div class="favcnt">❤️ 찜한 숙소 <b id="favN">0</b>곳</div>
+    <button type="button" class="fb" id="favOnlyBtn">찜만 보기</button>
+    <button type="button" class="fb main" id="favCopyBtn">카톡 요약 복사</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <!-- 사진 갤러리 모달 -->
@@ -369,7 +440,7 @@
   <div class="gm-thumbs" id="gmThumbs"></div>
 </div>
 
-<script src="data.js?v=20261211"></script>
+<script src="data.js?v=20261212a"></script>
 <script>
 (function(){
   const D = window.STAY_DATA;
@@ -377,9 +448,22 @@
   const QUICK = ['2027-01-02','2027-01-03','2027-01-09','2027-01-10'];
   const AREA_LABEL = ['전체','강화','가평','양평','영종도·송도','기타'];
   const PAGE_BASE = location.origin + location.pathname;
+  const SHARE_BASE = 'https://wogml3270.github.io/happyhan-stay-compare/';
+  const FAV_KEY = 'happyhan.favs.v1';
 
   const state = { mode:'two', date:'2027-01-03', area:'전체', sort:'price', cook:false, min4:true, closed:false,
+                  free:false, favOnly:false, favs:loadFavs(),
                   open:{}, rt:{}, slide:{}, pinned:null, focus:null };
+
+  function loadFavs(){
+    try{
+      const a = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      return new Set(Array.isArray(a) ? a.filter(x => typeof x === 'string') : []);
+    }catch(e){ return new Set(); }
+  }
+  function saveFavs(){
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(state.favs))); }catch(e){}
+  }
 
   /* ---------- helpers ---------- */
   const won = n => n.toLocaleString('ko-KR') + '원';
@@ -484,6 +568,28 @@
     return DATES.filter(d => optionFor(l, d, mode)).length;
   }
 
+  /* ---------- 실전 조건 문구 ---------- */
+  function payText(opt, l){
+    const rooms = opt ? opt.rooms : l.rooms;
+    const p = ((rooms.find(r => r.pay) || {}).pay || '').replace(/\s+/g, ' ').trim();
+    if(!p) return '결제방식 미확인';
+    if(/현장/.test(p)) return '현장결제';
+    if(/선입금/.test(p)) return '추가금 선입금(예약확정)';
+    if(/선결제/.test(p)) return '예약 시 선결제';
+    return p.length > 26 ? p.slice(0, 25) + '…' : p;
+  }
+  function feeText(opt, l){
+    const rooms = opt ? opt.rooms : l.rooms;
+    const fee = Math.max.apply(null, rooms.map(r => r.fee || 0));
+    if(!fee) return '인원추가 없음';
+    const std = Math.min.apply(null, rooms.map(r => r.std || 2));
+    return won(fee) + '/인·1박 (기준 ' + std + '인 초과)';
+  }
+  function bookText(l){
+    if(l.pre30) return '30일 전 예약 필수';
+    return '취소 규정은 예약 화면 확인';
+  }
+
   /* ---------- controls ---------- */
   function buildQuick(){
     const box = document.getElementById('quickChips'); box.innerHTML = '';
@@ -545,9 +651,18 @@
     if(roomForSpec.cin) sp.push('<span class="sp">입실 ' + roomForSpec.cin.replace('오후 ','').split('(')[0].trim() + '</span>');
 
     const badges = [];
+    if(opt && opt.cost === 0) badges.push('<span class="bdg free">무료 0원</span>');
     if(l.premium) badges.push('<span class="bdg prem">프리미엄</span>');
     if(l.pre30) badges.push('<span class="bdg d30">30일 전 예약</span>');
     if(/동절기|미운영/.test(l.notice || '')) badges.push('<span class="bdg win">동절기 안내</span>');
+
+    const isFav = state.favs.has(l.id);
+    const conds = '<div class="conds">' +
+      '<div class="cond"><b>결제</b><span>' + esc(payText(opt, l)) + '</span></div>' +
+      '<div class="cond"><b>인원추가</b><span>' + esc(feeText(opt, l)) + '</span></div>' +
+      '<div class="cond"><b>예약·취소</b><span>' + esc(bookText(l)) + '</span></div>' +
+      (opt && opt.cost === 0 ? '<div class="cond free"><b>추가금</b><span>0원 · 이용권으로 1박 해결</span></div>' : '') +
+      '</div>';
 
     const isOpen = !!state.open[l.id];
     const q4 = QUICK.map(d => {
@@ -578,16 +693,18 @@
         '<div class="card-top">' +
           '<div><h3>' + esc(l.name) + '</h3><div class="loc">' + esc(l.area) + (l.tagline ? ' · ' + esc(l.tagline) : '') + '</div></div>' +
           (opt
-            ? '<div class="cost"><strong>' + won(opt.cost) + '</strong><span>' + (state.mode === 'two' ? '2인실 2개' : '4인 1실') + ' · ' + dstr + '</span></div>'
+            ? '<div class="cost' + (opt.cost === 0 ? ' free' : '') + '"><strong>' + won(opt.cost) + '</strong><span>' + (opt.cost === 0 ? '무료 · ' : '') + (state.mode === 'two' ? '2인실 2개' : '4인 1실') + ' · ' + dstr + '</span></div>'
             : '<div class="cost closed"><strong>' + dstr + ' 예약 불가</strong><span>다른 날짜를 확인하세요</span></div>') +
         '</div>' +
         (opt ? '<div class="kindline">' + kt.kind + '</div><div class="breakline">' + kt.brk + '</div>'
              : '<div class="breakline" style="margin-top:6px">' + closeReason(l) + '</div>') +
         '<div class="quick4">' + q4 + '</div>' +
         '<div class="specs">' + sp.join('') + '</div>' +
+        conds +
         (l.notice ? '<div class="breakline" style="color:#8f2416;margin-top:7px">※ ' + esc(l.notice) + '</div>' : '') +
         '<div class="btns">' +
           '<button class="btn main" onclick="__toggle(\'' + l.id + '\')">' + (isOpen ? '상세 닫기' : '객실·달력 상세') + '</button>' +
+          '<button class="btn favbtn' + (isFav ? ' on' : '') + '" data-fav="' + l.id + '" aria-pressed="' + (isFav ? 'true' : 'false') + '">' + (isFav ? '❤️ 찜됨' : '🤍 찜') + '</button>' +
           '<button class="btn" data-share="' + l.id + '">🔗 공유</button>' +
           '<a class="btn" href="' + naverPlace(l) + '" target="_blank" rel="noopener">네이버 지도</a>' +
           '<a class="btn" href="' + hhanUrl(l) + '" target="_blank" rel="noopener">해피한에서 보기</a>' +
@@ -667,6 +784,12 @@
       dFull(state.date) + (weekend(state.date) ? ' · ' + (WD[state.date]==='일' ? '주중 요금 적용' : '주말 요금 적용') : ' · 주중');
     document.getElementById('min4Wrap').style.display = state.mode === 'one' ? 'flex' : 'none';
 
+    const vmode = state.mode === 'two';
+    document.getElementById('vbar').innerHTML =
+      '<span class="v">이용권 ' + (vmode ? '2박' : '1박') + ' 차감 <em>(1박 기준)</em></span>' +
+      '<span class="vn">' + (vmode ? '2인실 방 2개 = 1박에 이용권 2박 사용' : '4인 1실 = 1박에 이용권 1박 사용') +
+      ' · 추가금은 이용권과 별도 결제</span>';
+
     document.querySelectorAll('#modeSeg button').forEach(b =>
       b.classList.toggle('on', b.dataset.mode === state.mode));
 
@@ -677,6 +800,8 @@
     if(state.cook) rows = rows.filter(x => x.opt ? x.opt.rooms.every(r => r.cook === '가능') : false);
     if(state.mode === 'one' && state.min4) rows = rows.filter(x => !!x.opt);
     if(!state.closed && !(state.mode === 'one' && !state.min4)) rows = rows.filter(x => !!x.opt);
+    if(state.free) rows = rows.filter(x => x.opt && x.opt.cost === 0);
+    if(state.favOnly) rows = rows.filter(x => state.favs.has(x.l.id));
 
     // 공유 링크로 열린 숙소는 필터와 상관없이 유지
     if(state.pinned && !rows.some(x => x.l.id === state.pinned)){
@@ -703,12 +828,16 @@
       .filter(x => state.area === '전체' || x.l.group === state.area)
       .filter(x => !state.cook || (x.opt && x.opt.rooms.every(r => r.cook === '가능')));
     const avail = sumRows.filter(x => x.opt);
+    const freeN = avail.filter(x => x.opt.cost === 0).length;
     const cheapest = avail.slice().sort((a,b) => a.opt.cost - b.opt.cost)[0];
     document.getElementById('smsum').innerHTML =
       '<div><span class="k">' + dFull(state.date) + ' · ' + (state.mode === 'two' ? '2인실 방 2개' : '4인 1실') + '</span><br>' +
       '<b>예약 가능 ' + avail.length + '곳</b>' +
+      (freeN ? ' <span class="k">무료 0원</span> <b>' + freeN + '곳</b>' : '') +
       (cheapest ? ' <span class="k">최저</span> <b>' + won(cheapest.opt.cost) + '</b> <span class="k">' + esc(cheapest.l.name) + '</span>' : '') +
       '</div>';
+    const freeChipN = document.querySelector('#freeChip span');
+    if(freeChipN) freeChipN.textContent = freeN ? freeN + '곳 · 1박' : '없음';
 
     // 카드
     let rank = 0;
@@ -716,7 +845,10 @@
       if(x.opt) rank++;
       return cardHTML(x.l, x.opt, x.opt ? rank : 0);
     }).join('');
-    document.getElementById('list').innerHTML = html || '<div class="empty">조건에 맞는 숙소가 없습니다. 필터를 풀어 보세요.</div>';
+    document.getElementById('list').innerHTML = html || '<div class="empty">' +
+      (state.favOnly && !state.favs.size ? '찜한 숙소가 없어요. 카드의 🤍 찜을 눌러 담아 보세요.'
+        : state.free ? '이 날짜·모드에는 추가금 0원 숙소가 없어요. 날짜나 모드를 바꿔 보세요.'
+        : '조건에 맞는 숙소가 없습니다. 필터를 풀어 보세요.') + '</div>';
 
     // 상세 내용 채우기
     rows.forEach(x => {
@@ -731,6 +863,7 @@
     });
 
     renderCmp();
+    syncFavBar();
   }
 
   function renderCmp(){
@@ -919,6 +1052,76 @@
     }catch(e){ return false; }
   }
 
+  /* ---------- favourites ---------- */
+  function favLodges(){
+    return D.lodges.filter(l => state.favs.has(l.id))
+      .map(l => ({ l, o: optionFor(l, state.date) }))
+      .sort((A, B) => (A.o ? A.o.cost : Infinity) - (B.o ? B.o.cost : Infinity))
+      .map(x => x.l);
+  }
+  function syncFavUI(id){
+    const btn = document.querySelector('.favbtn[data-fav="' + id + '"]');
+    if(!btn) return;
+    const on = state.favs.has(id);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '❤️ 찜됨' : '🤍 찜';
+  }
+  function syncFavBar(){
+    const n = state.favs.size;
+    document.body.classList.toggle('hasfav', n > 0 || state.favOnly);
+    const fn = document.getElementById('favN'); if(fn) fn.textContent = n;
+    const freeChip = document.getElementById('freeChip');
+    if(freeChip){ freeChip.classList.toggle('on', state.free); freeChip.setAttribute('aria-pressed', state.free ? 'true' : 'false'); }
+    const chip = document.getElementById('favChip');
+    if(chip){
+      chip.classList.toggle('on', state.favOnly);
+      chip.setAttribute('aria-pressed', state.favOnly ? 'true' : 'false');
+      const sp = chip.querySelector('span');
+      if(sp) sp.textContent = n ? n + '곳' : '없음';
+    }
+    const ob = document.getElementById('favOnlyBtn');
+    if(ob){ ob.classList.toggle('on', state.favOnly); ob.textContent = state.favOnly ? '전체 보기' : '찜만 보기'; }
+  }
+  function toggleFav(id){
+    const l = D.lodges.find(x => x.id === id);
+    if(!l) return;
+    if(state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+    saveFavs();
+    if(state.favOnly) render();
+    else { syncFavUI(id); syncFavBar(); }
+    toast(state.favs.has(id) ? '찜했어요 · ' + l.name : '찜을 뺐어요');
+  }
+  function summaryText(){
+    const list = favLodges();
+    const lines = [
+      '[해피한 4인 숙소 비교] ' + dLabel(state.date) + '(' + WD[state.date] + ') · ' + (state.mode === 'two' ? '2인실 방 2개' : '4인 1실'),
+      '이용권 ' + (state.mode === 'two' ? '2박' : '1박') + ' 차감 (1박 기준) · 금액은 1박 추가금',
+      ''
+    ];
+    list.forEach((l, i) => {
+      const opt = optionFor(l, state.date);
+      lines.push((i + 1) + '. ' + l.name + ' · ' + l.area);
+      if(opt){
+        lines.push('   객실: ' + kindText(opt, state.mode).kind);
+        lines.push('   추가금: ' + (opt.cost === 0 ? '0원 (무료)' : won(opt.cost)));
+      }else{
+        lines.push('   객실: 이 날짜 예약 불가');
+      }
+      lines.push('   ' + SHARE_BASE + '#stay=' + l.id);
+      if(i < list.length - 1) lines.push('');
+    });
+    return lines.join('\n');
+  }
+  function copySummary(){
+    if(!state.favs.size){ toast('찜한 숙소가 없어요. 카드의 🤍 찜을 눌러 담아 보세요.'); return; }
+    const txt = summaryText();
+    copyText(txt).then(ok => {
+      if(ok) toast('찜한 ' + state.favs.size + '곳 카톡 요약을 복사했어요 · 카톡에 붙여넣기');
+      else window.prompt('자동 복사가 막혔어요. 아래 글을 길게 눌러 복사해 주세요.', txt);
+    });
+  }
+
   /* ---------- global hooks ---------- */
   window.__pick = function(d){ state.date = d; render(); window.scrollTo({top:0,behavior:'smooth'}); };
   window.__toggle = function(id){
@@ -979,6 +1182,8 @@
       copyText(url).then(ok => toast(ok ? '링크를 복사했어요 · ' + url : '복사 실패 — 주소창의 링크를 복사해 주세요'));
       return;
     }
+    const fav = e.target.closest('[data-fav]');
+    if(fav){ e.preventDefault(); e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
     const gp = e.target.closest('[data-open-photo]');
     if(gp){ gm.open(gp.dataset.openPhoto, +gp.dataset.idx || 0); }
   });
@@ -1000,6 +1205,10 @@
   });
   document.getElementById('genAt').textContent = '수집 ' + D.generated;
   document.getElementById('genAt2').textContent = '수집 ' + D.generated;
+  document.getElementById('freeChip').onclick = () => { state.free = !state.free; render(); };
+  document.getElementById('favChip').onclick = () => { state.favOnly = !state.favOnly; render(); };
+  document.getElementById('favOnlyBtn').onclick = () => { state.favOnly = !state.favOnly; render(); };
+  document.getElementById('favCopyBtn').onclick = copySummary;
   buildSelects();
 
   const deep = parseHash();

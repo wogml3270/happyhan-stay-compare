@@ -553,7 +553,7 @@
       }
       return '<div class="roomrow">' +
         '<div class="rn">' + r.name + '</div>' +
-        '<div class="rm">기준 ' + r.std + '인 / 최대 ' + r.max + '인 · ' + (r.sqm||'-') + '㎡(' + (r.py||'-') + '평) · 인원추가 ' + (r.fee ? won(r.fee)+'/인·1박' : '없음') + '</div>' +
+        '<div class="rm">기준 ' + r.std + '인 / 최대 ' + r.max + '인' + (r.sqm ? ' · ' + r.sqm + '㎡(' + r.py + '평)' : '') + ' · 인원추가 ' + (r.fee ? won(r.fee)+'/인·1박' : '없음') + '</div>' +
         '<div class="rm">' + (r.shape || '') + '</div>' +
         '<div class="rm">취사 ' + (r.cook||'-') + ' · 반려동물 ' + (r.pet||'-') + ' · 결제 ' + (r.pay||'-') + '</div>' +
         costTxt + '</div>';

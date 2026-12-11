@@ -222,9 +222,10 @@
   /* ---------- gallery modal ---------- */
   .gmodal{
     position:fixed;inset:0;z-index:60;background:#0b1622;
-    display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .18s
+    display:flex;flex-direction:column;opacity:0;pointer-events:none;visibility:hidden;
+    transition:opacity .18s,visibility .18s
   }
-  .gmodal.open{opacity:1;pointer-events:auto}
+  .gmodal.open{opacity:1;pointer-events:auto;visibility:visible}
   .gm-head{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:max(10px,env(safe-area-inset-top)) 14px 8px;color:#fff;flex:0 0 auto
@@ -364,7 +365,7 @@
   <div class="gm-thumbs" id="gmThumbs"></div>
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=20261211"></script>
 <script>
 (function(){
   const D = window.STAY_DATA;

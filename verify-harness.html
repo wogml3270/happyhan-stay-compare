@@ -4,47 +4,25 @@
 <meta charset="utf-8">
 <title>반응형 검증 하네스 (임시)</title>
 <style>
-  body{margin:0;background:#eef1f5;font:13px/1.5 -apple-system,"Malgun Gothic",sans-serif;color:#17202a}
-  h1{font-size:16px;margin:14px 16px 4px}
-  .note{margin:0 16px 12px;font-size:12px;color:#5c6b7a}
-  .row{display:flex;gap:14px;align-items:flex-start;padding:0 16px 18px;overflow-x:auto}
-  .cell{flex:0 0 auto;background:#fff;border:1px solid #d9e0e8;border-radius:10px;overflow:hidden}
-  .cell h2{font-size:12.5px;margin:0;padding:7px 10px;background:#123a63;color:#fff}
-  .rep{padding:7px 10px;font-size:11.5px;white-space:pre-wrap;border-bottom:1px solid #e3e8ee;max-height:120px;overflow:auto}
-  .rep.bad{background:#fdecea;color:#8f2416}
-  .rep.ok{background:#eaf7f0;color:#0f6b49}
+  html,body{margin:0;padding:0;background:#eef1f5;font:12px/1.45 -apple-system,"Malgun Gothic",sans-serif;color:#17202a}
+  #bar{height:96px;box-sizing:border-box;padding:8px 10px;background:#fff;border-bottom:2px solid #123a63;overflow:hidden}
+  #bar b{font-size:13px}
+  #rep{white-space:pre-wrap;font-size:11.5px;margin-top:4px}
+  #rep.ok{color:#0f6b49}
+  #rep.bad{color:#8f2416}
   iframe{display:block;border:0;background:#fff}
 </style>
 </head>
 <body>
-<h1>반응형 검증 하네스 (임시 · 배포 후 삭제)</h1>
-<p class="note">iframe 폭 = 실제 뷰포트 폭. 각 프레임의 scrollWidth, 가로 넘침 요소, 카드/상세 레이아웃 수치를 읽습니다.</p>
-<div class="row" id="rows"></div>
+<div id="bar"><b id="title">측정 중…</b><div id="rep">…</div></div>
+<iframe id="f" width="360" height="1200"></iframe>
 <script>
-const CASES = [
-  {w:360, h:900, hash:''},
-  {w:390, h:900, hash:''},
-  {w:768, h:900, hash:''},
-  {w:1280, h:900, hash:''},
-  {w:360, h:900, hash:'#stay=penshchwqc'},
-  {w:390, h:900, hash:'#stay=penshchwqc'},
-  {w:768, h:900, hash:'#stay=penshchwqc'},
-  {w:1280, h:900, hash:'#stay=penshchwqc'}
-];
-const rows = document.getElementById('rows');
-const frames = [];
-CASES.forEach((c, i) => {
-  const cell = document.createElement('div');
-  cell.className = 'cell';
-  cell.innerHTML = '<h2>' + c.w + 'px' + (c.hash ? ' · 상세 펼침' : ' · 목록') + '</h2>' +
-    '<div class="rep" id="rep' + i + '">측정 중…</div>';
-  const f = document.createElement('iframe');
-  f.width = c.w; f.height = c.h;
-  f.src = 'index.html' + (c.hash ? c.hash + '&v=' : '?v=') + Date.now();
-  cell.appendChild(f);
-  rows.appendChild(cell);
-  frames.push(f);
-});
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 360);
+const DETAIL = q.get('detail') === '1';
+const f = document.getElementById('f');
+f.width = W; f.height = 1250;
+f.src = 'index.html?v=' + Date.now() + (DETAIL ? '#stay=penshchwqc' : '');
 
 function overflowList(doc){
   const cw = doc.documentElement.clientWidth;
@@ -57,53 +35,45 @@ function overflowList(doc){
     const r = el.getBoundingClientRect();
     if(r.width < 1) return;
     const over = Math.round(Math.max(r.right - cw, -r.left));
-    if(over > 1) out.push(over + 'px ' + el.tagName.toLowerCase() + '.' + (el.className && el.className.baseVal === undefined ? String(el.className).split(' ').slice(0,2).join('.') : '') );
+    if(over > 1) out.push(over + 'px ' + el.tagName.toLowerCase() + '.' + String(el.className || '').split(' ').slice(0,2).join('.'));
   });
-  return out.slice(0, 8);
+  return out;
 }
 
-function measure(i){
-  const f = frames[i], c = CASES[i];
+let done = false;
+f.addEventListener('load', () => {
   const doc = f.contentDocument;
-  if(!doc || !doc.getElementById('list')) return false;
-  const rep = document.getElementById('rep' + i);
-  const d = doc.scrollingElement;
-  const innerW = f.contentWindow.innerWidth;
-  const over = overflowList(doc);
-  const cards = doc.querySelectorAll('.card');
-  const prem = doc.querySelector('.card.prem');
-  const detail = doc.querySelector('.detail.open');
-  let lines = [];
-  lines.push('innerWidth ' + innerW + ' · scrollWidth ' + d.scrollWidth + ' / clientWidth ' + d.clientWidth);
-  lines.push('카드 ' + cards.length + ' · 프리미엄카드 ' + doc.querySelectorAll('.card.prem').length);
-  if(prem){
-    const th = prem.querySelector('.thumb'), im = prem.querySelector('.slides img');
-    const b1 = th.getBoundingClientRect(), b2 = im.getBoundingClientRect();
-    lines.push('카드 display ' + doc.defaultView.getComputedStyle(prem).display + ' · 사진-컬럼 아래 빈 여백 ' + Math.round(b1.bottom - b2.bottom) + 'px');
-  }
-  if(detail){
-    const db = detail.getBoundingClientRect();
-    const body = detail.parentElement.querySelector('.card-body').getBoundingClientRect();
-    const rooms = detail.querySelector('.rooms');
-    const cal = detail.querySelector('.cal');
-    const cols = doc.defaultView.getComputedStyle(cal).gridTemplateColumns.split(' ');
-    lines.push('상세 폭 ' + Math.round(db.width) + ' (본문 ' + Math.round(body.width) + ') · 상세 gridColumn ' + doc.defaultView.getComputedStyle(detail).gridColumn);
-    if(rooms) lines.push('객실 그리드 ' + doc.defaultView.getComputedStyle(rooms).gridTemplateColumns);
-    lines.push('달력 ' + cols.length + '열 × ' + Math.round(cal.getBoundingClientRect().height / (cal.children[0].getBoundingClientRect().height + 5)) + '줄');
-  }
-  lines.push(over.length ? '가로 넘침 ' + over.length + '건: ' + over.join(' | ') : '가로 넘침 없음');
-  rep.textContent = lines.join('\n');
-  rep.className = 'rep ' + (over.length || d.scrollWidth > d.clientWidth ? 'bad' : 'ok');
-  return true;
-}
+  setTimeout(() => {
+    if(done) return;
+    const card = doc.getElementById('card-penshchwqc');
+    if(!card) return;
+    done = true;
+    const y = DETAIL
+      ? card.querySelector('.detail').getBoundingClientRect().top + f.contentWindow.scrollY - 6
+      : card.getBoundingClientRect().top + f.contentWindow.scrollY - 6;
+    f.contentWindow.scrollTo(0, Math.max(0, y));
 
-let tries = 0;
-const timer = setInterval(() => {
-  tries++;
-  let done = 0;
-  CASES.forEach((c, i) => { if(measure(i)) done++; });
-  if(done === CASES.length || tries > 40) clearInterval(timer);
-}, 400);
+    const d = doc.scrollingElement;
+    const over = overflowList(doc);
+    const prem = card, normal = [...doc.querySelectorAll('.card')].find(c => !c.classList.contains('prem') && !c.classList.contains('closed'));
+    const box = c => { const b = c.getBoundingClientRect(); return Math.round(b.width) + '×' + Math.round(b.height); };
+    const pcs = doc.defaultView.getComputedStyle(prem), ncs = doc.defaultView.getComputedStyle(normal);
+    const det = card.querySelector('.detail'), rooms = det.querySelector('.rooms'), cal = det.querySelector('.cal');
+    const cols = doc.defaultView.getComputedStyle(cal).gridTemplateColumns.split(' ').length;
+    const lines = [
+      'innerWidth ' + f.contentWindow.innerWidth + ' · scrollWidth ' + d.scrollWidth + ' / clientWidth ' + d.clientWidth + ' · 가로 넘침 ' + (over.length ? over.slice(0,4).join(', ') : '0건'),
+      '카드 ' + doc.querySelectorAll('.card').length + ' · 프리미엄 ' + doc.querySelectorAll('.card.prem').length + ' · 보이는 카드 ' + (normal ? box(normal) : '—'),
+      '프리미엄 카드: bg ' + pcs.backgroundImage.slice(0, 60) + '… · border ' + pcs.borderTopColor + ' / 일반: bg ' + ncs.backgroundImage.slice(0, 30) + ' · border ' + ncs.borderTopColor,
+      '상세 폭 ' + Math.round(det.getBoundingClientRect().width) + ' · 본문 폭 ' + Math.round(card.querySelector('.card-body').getBoundingClientRect().width) +
+        ' · 객실 그리드 ' + (rooms ? (doc.defaultView.getComputedStyle(rooms).display === 'grid' ? doc.defaultView.getComputedStyle(rooms).gridTemplateColumns.split(' ').length + '열' : '1열(블록)') : '—') +
+        ' · 달력 ' + cols + '열'
+    ];
+    const rep = document.getElementById('rep');
+    rep.textContent = lines.join('\n');
+    rep.className = over.length || d.scrollWidth > d.clientWidth ? 'bad' : 'ok';
+    document.getElementById('title').textContent = W + 'px · ' + (DETAIL ? '상세 펼침' : '목록') + ' · 스크롤 ' + Math.round(f.contentWindow.scrollY);
+  }, 900);
+});
 </script>
 </body>
 </html>

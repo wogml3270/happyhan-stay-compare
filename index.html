@@ -19,6 +19,7 @@
     font-size:15px; line-height:1.5; -webkit-text-size-adjust:100%;
     overflow-x:hidden;
   }
+  body.lock{overflow:hidden}
   img{max-width:100%;display:block}
   button{font:inherit;color:inherit}
   a{color:var(--brand2);text-decoration:none}
@@ -76,37 +77,51 @@
   .smsum b{font-size:16px}
   .smsum .k{font-size:11.5px;color:#a9c6e4}
 
-  /* ---------- baseline ---------- */
-  .baseline{
-    border:2px solid var(--gold);background:linear-gradient(180deg,#fffdf5,#fff);
-    border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden
-  }
-  .baseline .bl-top{
-    display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fdf3d7;color:#7a5a08;
-    font-size:12px;font-weight:800;letter-spacing:.02em
-  }
-  .baseline .bl-top .tag{background:var(--gold);color:#fff;padding:2px 8px;border-radius:999px;font-size:10.5px}
-  .baseline .bl-body{padding:12px 14px}
-  .baseline h3{margin:0 0 2px;font-size:16.5px}
-  .baseline .bl-room{font-size:12.5px;color:var(--sub);margin-bottom:10px}
-  .bl-cost{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
-  .bl-cost .big{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--brand)}
-  .bl-cost .big small{font-size:12px;font-weight:600;color:var(--sub);margin-left:2px}
-  .bl-cost .alt{font-size:12.5px;color:var(--sub)}
-  .bl-note{font-size:12px;color:#8a6d1f;background:#fff8e3;border-radius:9px;padding:8px 10px;margin-top:10px}
-
   /* ---------- cards ---------- */
   .list{display:flex;flex-direction:column;gap:12px}
-  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:12px}
   .card.closed{opacity:.62}
+  .card.flash{outline:3px solid var(--gold);outline-offset:-3px}
+
+  /* ---------- inline photo slider ---------- */
   .thumb{position:relative;background:#dde5ee}
-  .thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}
-  .badges{position:absolute;left:9px;top:9px;display:flex;gap:5px;flex-wrap:wrap;max-width:calc(100% - 18px)}
+  .slider{position:relative;overflow:hidden;height:100%}
+  .slides{
+    display:flex;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;scrollbar-width:none;background:#dde5ee
+  }
+  .slides::-webkit-scrollbar{display:none}
+  .slides img{
+    flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;
+    scroll-snap-align:start;scroll-snap-stop:always;
+    user-select:none;-webkit-user-drag:none;cursor:zoom-in
+  }
+  .snav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%;border:0;padding:0;
+    background:rgba(15,47,79,.5);color:#fff;font-size:17px;line-height:1;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;
+    backdrop-filter:blur(2px)
+  }
+  .snav.prev{left:6px}
+  .snav.next{right:6px}
+  .snav[disabled]{opacity:.25;pointer-events:none}
+  .badges{position:absolute;left:9px;top:9px;display:flex;gap:5px;flex-wrap:wrap;max-width:calc(100% - 18px);z-index:2;pointer-events:none}
   .bdg{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.94);color:#28405a}
   .bdg.prem{background:#f4e2a8;color:#6b4e05}
   .bdg.win{background:#fbdcd6;color:#8f2416}
   .bdg.d30{background:#dfe9fb;color:#1b3f77}
-  .rank{position:absolute;right:9px;top:9px;background:rgba(15,47,79,.88);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px}
+  .rank{position:absolute;right:9px;top:9px;background:rgba(15,47,79,.88);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;z-index:2;pointer-events:none}
+  .pcount{
+    position:absolute;right:8px;bottom:8px;z-index:2;
+    background:rgba(15,47,79,.82);color:#fff;font-size:11px;font-weight:800;
+    padding:3px 9px;border-radius:999px;display:flex;align-items:center;gap:4px;pointer-events:none
+  }
+  .dots{position:absolute;left:8px;bottom:10px;z-index:2;display:flex;gap:4px;align-items:center;pointer-events:auto}
+  .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);border:0;padding:0;cursor:pointer;transition:.15s}
+  .dot.on{background:#fff;width:16px;border-radius:3px}
+
   .card-body{padding:12px 14px 14px}
   .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
   .card-top h3{margin:0;font-size:16.5px;letter-spacing:-.2px;line-height:1.25}
@@ -117,8 +132,6 @@
   .cost.closed strong{color:#96a3b1;font-size:15px;white-space:normal}
   .kindline{font-size:12px;color:#3d4b5a;margin-top:6px;font-weight:600}
   .breakline{font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.45}
-  .diff{font-size:11.5px;font-weight:700;margin-top:5px}
-  .diff.up{color:var(--red)} .diff.down{color:var(--green)}
 
   .quick4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
   .q4{border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;background:#fbfcfe;cursor:pointer}
@@ -134,7 +147,7 @@
 
   .btns{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
   .btn{
-    flex:1 1 0;min-width:88px;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;
+    flex:1 1 0;min-width:78px;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;
     padding:9px 6px;font-size:12.5px;font-weight:700;color:#33506e;cursor:pointer;white-space:nowrap
   }
   .btn.main{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -159,7 +172,7 @@
   .cd.no i{color:#a7b1bc}
   .cd.yes i{color:var(--brand)}
   .cd.free{background:#eaf7f0;border-color:#c8e8d7}
-  .cd.free i{color:#127a53}
+  .cd.free i{color:var(--green)}
   .cd.weekend{background:#fff7f5}
   .cd.weekend.free{background:#eaf7f0}
 
@@ -172,7 +185,9 @@
   .info-line{font-size:12px;color:#3d4b5a;margin-top:4px}
   .info-line b{color:#28405a}
   .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
-  .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+  .gal button{border:0;padding:0;background:#dde5ee;border-radius:8px;overflow:hidden;cursor:zoom-in;position:relative}
+  .gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .gal button .more{position:absolute;inset:0;background:rgba(15,47,79,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 
   /* ---------- table view ---------- */
   .tblwrap{overflow:hidden}
@@ -181,7 +196,6 @@
   table.cmp th:first-child,table.cmp td:first-child{text-align:left;white-space:normal;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis}
   table.cmp thead th{color:var(--sub);font-size:10.5px;font-weight:800;background:#f7f9fc}
   table.cmp td.x{color:#b3bcc6}
-  table.cmp tr.base td{background:#fffdf3}
 
   /* ---------- notes ---------- */
   .notes{font-size:12px;color:#4a5a6a;line-height:1.65}
@@ -195,10 +209,69 @@
     padding:11px 14px;font-size:12.5px;font-weight:800;box-shadow:0 6px 18px rgba(16,32,48,.28);cursor:pointer;z-index:20
   }
   .empty{text-align:center;color:var(--sub);font-size:13px;padding:26px 10px}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:rgba(15,47,79,.95);color:#fff;font-size:13px;font-weight:700;
+    padding:11px 16px;border-radius:12px;z-index:70;opacity:0;pointer-events:none;
+    transition:.22s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- gallery modal ---------- */
+  .gmodal{
+    position:fixed;inset:0;z-index:60;background:#0b1622;
+    display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .18s
+  }
+  .gmodal.open{opacity:1;pointer-events:auto}
+  .gm-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:max(10px,env(safe-area-inset-top)) 14px 8px;color:#fff;flex:0 0 auto
+  }
+  .gm-title{font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gm-title span{font-weight:600;color:#9fb8d1;margin-left:8px;font-size:12px}
+  .gm-close{
+    border:0;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:50%;
+    font-size:16px;line-height:1;cursor:pointer;flex:0 0 auto
+  }
+  .gm-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center}
+  .gm-slides{
+    display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    scrollbar-width:none;touch-action:pan-x
+  }
+  .gm-slides::-webkit-scrollbar{display:none}
+  .gm-slide{
+    flex:0 0 100%;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    scroll-snap-align:center;scroll-snap-stop:always;padding:0 0 4px
+  }
+  .gm-slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
+  .gm-nav{
+    position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+    border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2
+  }
+  .gm-nav.prev{left:8px}
+  .gm-nav.next{right:8px}
+  .gm-nav[disabled]{opacity:.2;pointer-events:none}
+  .gm-thumbs{
+    flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px max(10px,env(safe-area-inset-bottom));
+    background:#0b1622;scrollbar-width:none
+  }
+  .gm-thumbs::-webkit-scrollbar{display:none}
+  .gm-thumbs button{
+    flex:0 0 auto;width:54px;height:44px;border-radius:7px;overflow:hidden;border:2px solid transparent;
+    padding:0;background:#1b2a3a;cursor:pointer;opacity:.55
+  }
+  .gm-thumbs button.on{border-color:#fff;opacity:1}
+  .gm-thumbs img{width:100%;height:100%;object-fit:cover}
+
   @media(min-width:720px){
     .hero h1{font-size:24px}
-    .card{display:grid;grid-template-columns:280px 1fr}
-    .thumb img{height:100%;aspect-ratio:auto;min-height:190px}
+    .card{display:grid;grid-template-columns:300px 1fr}
+    .thumb{height:100%}
+    .slides img{height:100%;aspect-ratio:auto;min-height:200px}
     .detail{border-top:1px solid var(--line)}
   }
 </style>
@@ -211,8 +284,8 @@
     <p>2027년 1월 1박 2일 · 성인 4명(큰고모·작은고모 / 형·나) — 2인실 방 2개 또는 4인 1실</p>
     <div class="meta">
       <span id="genAt">수집 시각 —</span>
-      <span>출처 hhan.kr (이용권 예약 사이트)</span>
-      <span>추가금 = 객실 추가요금 + 인원 추가금</span>
+      <span>요금 출처 hhan.kr (이용권 예약 사이트)</span>
+      <span>사진 출처 네이버 지도·플레이스 + 해피한</span>
     </div>
   </div>
 </header>
@@ -245,9 +318,6 @@
 
   <div class="smsum" id="smsum"></div>
 
-  <!-- 기준 숙소 -->
-  <section class="baseline" id="baseline"></section>
-
   <!-- 목록 -->
   <div class="list" id="list"></div>
 
@@ -266,17 +336,33 @@
       <li><b>4인 1실</b> 모드 = 한 객실에 4명. 기준인원 초과분은 1인 1박당 인원추가금으로 더했습니다.</li>
       <li>요금은 <b>1박 기준</b>입니다. 일요일 입실은 주중 요금, 토요일 입실은 주말 요금이 적용됩니다(사이트 달력 기준).</li>
       <li>‘마감’은 그 날짜에 그 객실타입 예약이 불가하다는 뜻이고, 금액이 표시되지 않은 날은 <b>추가요금 0원</b>입니다.</li>
+      <li>사진은 <b>네이버 지도·플레이스 업체/방문자 사진</b>을 내려받아 넣었고, 부족한 곳은 해피한 사진을 함께 넣었습니다. 사진을 누르면 크게 볼 수 있습니다.</li>
       <li>재고·요금은 수시로 바뀝니다. 예약 전 해피한 화면에서 한 번 더 확인하세요.</li>
     </ul>
   </section>
 
   <div class="foot">
     개인정보(이용권번호·예약내역) 없이 숙소·객실·요금 정보만 담았습니다.<br>
-    이미지·요금 출처: 해피한(hhan.kr) · <span id="genAt2"></span>
+    요금·객실 출처: 해피한(hhan.kr) · 사진 출처: 네이버 지도/플레이스 · <span id="genAt2"></span>
   </div>
 </div>
 
 <button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲ 위로</button>
+<div class="toast" id="toast"></div>
+
+<!-- 사진 갤러리 모달 -->
+<div class="gmodal" id="gmodal" role="dialog" aria-modal="true" aria-label="숙소 사진 크게 보기">
+  <div class="gm-head">
+    <div class="gm-title" id="gmTitle"></div>
+    <button class="gm-close" id="gmClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="gm-stage">
+    <button class="gm-nav prev" id="gmPrev" aria-label="이전 사진">‹</button>
+    <div class="gm-slides" id="gmSlides"></div>
+    <button class="gm-nav next" id="gmNext" aria-label="다음 사진">›</button>
+  </div>
+  <div class="gm-thumbs" id="gmThumbs"></div>
+</div>
 
 <script src="data.js"></script>
 <script>
@@ -284,10 +370,11 @@
   const D = window.STAY_DATA;
   const DATES = D.dates, WD = D.wd;
   const QUICK = ['2027-01-02','2027-01-03','2027-01-09','2027-01-10'];
-  const BASE_ID = 'ofutkrmzfa', BASE_ROOM = '3269';
   const AREA_LABEL = ['전체','강화','가평','양평','영종도·송도','기타'];
+  const PAGE_BASE = location.origin + location.pathname;
 
-  const state = { mode:'two', date:'2027-01-03', area:'전체', sort:'price', cook:false, min4:true, closed:false, open:{} , rt:{}};
+  const state = { mode:'two', date:'2027-01-03', area:'전체', sort:'price', cook:false, min4:true, closed:false,
+                  open:{}, rt:{}, slide:{}, pinned:null, focus:null };
 
   /* ---------- helpers ---------- */
   const won = n => n.toLocaleString('ko-KR') + '원';
@@ -297,21 +384,19 @@
     const v = n/10000;
     return (Number.isInteger(v) ? v : v.toFixed(1)).toString() + '만';
   };
+  const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   const shortName = s => s.replace(/^\d+\./,'').replace(/_/g,' ').trim();
-  const dLabel = d => {
-    const [,m,dd] = d.split('-');
-    return (+m) + '/' + (+dd);
-  };
-  const dFull = d => {
-    const [y,m,dd] = d.split('-');
-    return y + '-' + m + '-' + dd + '(' + WD[d] + ')';
-  };
+  const dLabel = d => { const [,m,dd] = d.split('-'); return (+m) + '/' + (+dd); };
+  const dFull = d => { const [y,m,dd] = d.split('-'); return y + '-' + m + '-' + dd + '(' + WD[d] + ')'; };
   const weekend = d => WD[d] === '토' || WD[d] === '일';
-  const naverMap = l => 'https://map.naver.com/p/search/' + encodeURIComponent(l.name + ' ' + (l.addr||''));
+  const naverPlace = l => l.naverId
+    ? 'https://map.naver.com/p/entry/place/' + l.naverId
+    : 'https://map.naver.com/p/search/' + encodeURIComponent(l.name + ' ' + (l.addr||''));
   const hhanUrl = l => 'https://hhan.kr/shop/home.php?go=rev_make_info_new&sang_id=' + l.id;
+  const photos = l => (l.photos && l.photos.length) ? l.photos : [l.img];
 
   /* ---------- 계산 ---------- */
-  function oneRoom(r, d){                 // 4명 1실
+  function oneRoom(r, d){
     const c = r.cal[d]; if(!c || !c[0]) return null;
     if(r.max < 4) return null;
     const ex = Math.max(0, 4 - r.std);
@@ -319,7 +404,7 @@
     const fee = r.fee || 0;
     return { cost: (c[1]||0) + fee*ex, sur:(c[1]||0), ex:ex, fee:fee, rate:2 };
   }
-  function twoRoomsSame(r, d){            // 같은 타입 2실 (2인씩)
+  function twoRoomsSame(r, d){
     const c = r.cal[d]; if(!c || !c[0]) return null;
     if(r.max < 2) return null;
     if(!(r.two && r.two[d])) return null;
@@ -328,7 +413,7 @@
     const fee = r.fee || 0, per = (c[1]||0) + fee*ex;
     return { cost: per*2, per:per, sur:(c[1]||0), ex:ex, fee:fee };
   }
-  function oneRoomTwo(r, d){              // 2인 1실 (조합용)
+  function oneRoomTwo(r, d){
     const c = r.cal[d]; if(!c || !c[0]) return null;
     if(r.max < 2) return null;
     const ex = Math.max(0, 2 - r.std);
@@ -370,15 +455,6 @@
     const any2 = l.rooms.some(r => oneRoomTwo(r, state.date));
     if(!any2) return '2인 기준 객실이 이 날짜에 모두 마감입니다.';
     return '2인실 2개로 잡을 조합이 없습니다(재고 1실뿐이거나 마감).';
-  }
-
-  const baseLodge = () => D.lodges.find(l => l.id === BASE_ID);
-  const baseRoom  = () => baseLodge().rooms.find(r => r.id === BASE_ROOM);
-  function baseOption(d, mode){
-    mode = mode || state.mode;
-    const r = baseRoom();
-    if(mode === 'one'){ const v = oneRoom(r, d); return v ? {cost:v.cost} : null; }
-    const v = twoRoomsSame(r, d); return v ? {cost:v.cost, kind:'same'} : null;
   }
 
   function kindText(opt, mode){
@@ -437,55 +513,19 @@
     as.onchange = () => { state.area = as.value; render(); };
 
     const ss = document.getElementById('sortSel'); ss.innerHTML = '';
-    [['price','정렬: 추가금 낮은순'],['size','정렬: 평수 넓은순'],['diff','정렬: 기준 숙소와 가까운순'],['days','정렬: 예약 가능일 많은순']]
+    [['price','정렬: 추가금 낮은순'],['size','정렬: 평수 넓은순'],['days','정렬: 예약 가능일 많은순']]
       .forEach(([v,t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; ss.appendChild(o); });
     ss.onchange = () => { state.sort = ss.value; render(); };
 
     document.getElementById('cookChk').onchange = e => { state.cook = e.target.checked; render(); };
-    const m4 = document.getElementById('min4Chk');
-    m4.onchange = e => { state.min4 = e.target.checked; render(); };
+    document.getElementById('min4Chk').onchange = e => { state.min4 = e.target.checked; render(); };
     document.getElementById('closedChk').onchange = e => { state.closed = e.target.checked; render(); };
-  }
-
-  /* ---------- baseline ---------- */
-  function renderBaseline(){
-    const l = baseLodge(), r = baseRoom();
-    const one = baseOption(state.date, 'one'), two = baseOption(state.date, 'two');
-    const cur = state.mode === 'two' ? two : one;
-    const el = document.getElementById('baseline');
-    const dstr = dLabel(state.date) + '(' + WD[state.date] + ')';
-    el.innerHTML =
-      '<div class="bl-top"><span class="tag">기준</span> 비교 기준 숙소 · ' + dstr + ' 1박</div>' +
-      '<div class="bl-body">' +
-        '<h3>' + l.name + '</h3>' +
-        '<div class="bl-room">' + l.area + ' · ' + shortName(r.name) + ' · 기준 ' + r.std + '인 / 최대 ' + r.max + '인 · ' + (r.sqm||'-') + '㎡ (' + (r.py||'-') + '평)</div>' +
-        '<div class="bl-cost">' +
-          '<div class="big">' + (cur ? won(cur.cost) : '예약 불가') + '<small>' + (state.mode === 'two' ? '2인실 2개 합계' : '4인 1실 합계') + '</small></div>' +
-          '<div class="alt">4인 1실 <b>' + (one ? won(one.cost) : '—') + '</b> · 2인실 2개 <b>' + (two ? won(two.cost) : '—') + '</b></div>' +
-        '</div>' +
-        (state.mode === 'two' && !two ? '<div class="bl-note">이 날짜는 ' + shortName(r.name) + ' 재고가 1실뿐이라 방 2개 예약이 안 됩니다(해피한 견적 확인). 아래 목록은 2실이 가능한 숙소만 금액이 표시됩니다.</div>' : '') +
-        (state.mode === 'one' && !one ? '<div class="bl-note">이 날짜는 4인 1실 예약이 불가합니다(마감 또는 최대인원 부족).</div>' : '') +
-        '<div class="quick4" style="margin-top:12px">' + QUICK.map(d => {
-          const o = baseOption(d);
-          return '<div class="q4' + (o ? '' : ' miss') + (state.date === d ? ' on' : '') + '" onclick="__pick(\'' + d + '\')"><b>' + dLabel(d) + ' ' + WD[d] + '</b><i>' + (o ? man(o.cost) : '불가') + '</i></div>';
-        }).join('') + '</div>' +
-      '</div>';
   }
 
   /* ---------- card ---------- */
   function cardHTML(l, opt, rank){
     const dstr = dLabel(state.date) + '(' + WD[state.date] + ')';
     const kt = kindText(opt, state.mode);
-    const bopt = baseOption(state.date);
-    let diff = '';
-    if(opt && bopt){
-      const d = opt.cost - bopt.cost;
-      if(d === 0) diff = '<div class="diff">기준 숙소와 같은 금액</div>';
-      else if(d > 0) diff = '<div class="diff up">기준(낙조캐슬 업글형1)보다 ' + won(d) + ' 비쌈</div>';
-      else diff = '<div class="diff down">기준(낙조캐슬 업글형1)보다 ' + won(-d) + ' 저렴</div>';
-    } else if(opt && !bopt){
-      diff = '<div class="diff" style="color:#8798a8">기준 숙소는 이 날짜 2실 불가</div>';
-    }
 
     const roomForSpec = opt ? opt.rooms[0] : l.rooms[0];
     const maxSqm = opt ? Math.max.apply(null, opt.rooms.map(r => r.sqm||0)) : Math.max.apply(null, l.rooms.map(r => r.sqm||0));
@@ -510,26 +550,41 @@
       return '<div class="q4' + (o ? '' : ' miss') + (state.date === d ? ' on' : '') + '" onclick="__pick(\'' + d + '\')"><b>' + dLabel(d) + ' ' + WD[d] + '</b><i>' + (o ? man(o.cost) : '마감') + '</i></div>';
     }).join('');
 
+    const ph = photos(l);
+    const imgs = ph.map((src, i) =>
+      '<img src="' + src + '" alt="' + esc(l.name) + ' 사진 ' + (i+1) + '" loading="lazy" decoding="async">'
+    ).join('');
+    const dots = ph.length > 1 ? '<div class="dots" data-dots="' + l.id + '">' +
+      ph.map((_, i) => '<button class="dot' + (i === 0 ? ' on' : '') + '" data-go="' + i + '" aria-label="' + (i+1) + '번째 사진"></button>').join('') +
+      '</div>' : '';
+
     return '<article class="card' + (opt ? '' : ' closed') + '" id="card-' + l.id + '">' +
-      '<div class="thumb"><img src="' + l.img + '" alt="' + l.name + '" loading="lazy">' +
-        '<div class="badges">' + badges.join('') + '</div>' +
-        (rank && opt ? '<div class="rank">' + rank + '위</div>' : '') +
+      '<div class="thumb" data-lodge="' + l.id + '">' +
+        '<div class="slider">' +
+          '<div class="slides" data-slides="' + l.id + '">' + imgs + '</div>' +
+          (ph.length > 1 ? '<button class="snav prev" data-nav="-1" aria-label="이전 사진">‹</button><button class="snav next" data-nav="1" aria-label="다음 사진">›</button>' : '') +
+          '<div class="badges">' + badges.join('') + '</div>' +
+          (rank && opt ? '<div class="rank">' + rank + '위</div>' : '') +
+          '<div class="pcount">📷 ' + ph.length + '</div>' +
+          dots +
+        '</div>' +
       '</div>' +
       '<div class="card-body">' +
         '<div class="card-top">' +
-          '<div><h3>' + l.name + '</h3><div class="loc">' + l.area + (l.tagline ? ' · ' + l.tagline : '') + '</div></div>' +
+          '<div><h3>' + esc(l.name) + '</h3><div class="loc">' + esc(l.area) + (l.tagline ? ' · ' + esc(l.tagline) : '') + '</div></div>' +
           (opt
             ? '<div class="cost"><strong>' + won(opt.cost) + '</strong><span>' + (state.mode === 'two' ? '2인실 2개' : '4인 1실') + ' · ' + dstr + '</span></div>'
             : '<div class="cost closed"><strong>' + dstr + ' 예약 불가</strong><span>다른 날짜를 확인하세요</span></div>') +
         '</div>' +
-        (opt ? '<div class="kindline">' + kt.kind + '</div><div class="breakline">' + kt.brk + '</div>' + diff
+        (opt ? '<div class="kindline">' + kt.kind + '</div><div class="breakline">' + kt.brk + '</div>'
              : '<div class="breakline" style="margin-top:6px">' + closeReason(l) + '</div>') +
         '<div class="quick4">' + q4 + '</div>' +
         '<div class="specs">' + sp.join('') + '</div>' +
-        (l.notice ? '<div class="breakline" style="color:#8f2416;margin-top:7px">※ ' + l.notice + '</div>' : '') +
+        (l.notice ? '<div class="breakline" style="color:#8f2416;margin-top:7px">※ ' + esc(l.notice) + '</div>' : '') +
         '<div class="btns">' +
           '<button class="btn main" onclick="__toggle(\'' + l.id + '\')">' + (isOpen ? '상세 닫기' : '객실·달력 상세') + '</button>' +
-          '<a class="btn" href="' + naverMap(l) + '" target="_blank" rel="noopener">네이버 지도</a>' +
+          '<button class="btn" data-share="' + l.id + '">🔗 공유</button>' +
+          '<a class="btn" href="' + naverPlace(l) + '" target="_blank" rel="noopener">네이버 지도</a>' +
           '<a class="btn" href="' + hhanUrl(l) + '" target="_blank" rel="noopener">해피한에서 보기</a>' +
         '</div>' +
       '</div>' +
@@ -552,9 +607,9 @@
         costTxt = one ? '<div class="rc">4인 1실 ' + won(one.cost) + '</div>' : '<div class="rc no">4인 1실 불가(마감 또는 최대 ' + r.max + '인)</div>';
       }
       return '<div class="roomrow">' +
-        '<div class="rn">' + r.name + '</div>' +
+        '<div class="rn">' + esc(r.name) + '</div>' +
         '<div class="rm">기준 ' + r.std + '인 / 최대 ' + r.max + '인' + (r.sqm ? ' · ' + r.sqm + '㎡(' + r.py + '평)' : '') + ' · 인원추가 ' + (r.fee ? won(r.fee)+'/인·1박' : '없음') + '</div>' +
-        '<div class="rm">' + (r.shape || '') + '</div>' +
+        '<div class="rm">' + esc(r.shape || '') + '</div>' +
         '<div class="rm">취사 ' + (r.cook||'-') + ' · 반려동물 ' + (r.pet||'-') + ' · 결제 ' + (r.pay||'-') + '</div>' +
         costTxt + '</div>';
     }).join('');
@@ -571,10 +626,15 @@
     }).join('');
 
     const tabs = l.rooms.map(r =>
-      '<button class="rtab' + (r.id === room.id ? ' on' : '') + '" onclick="__rtab(\'' + l.id + '\',\'' + r.id + '\')">' + shortName(r.name) + '</button>'
+      '<button class="rtab' + (r.id === room.id ? ' on' : '') + '" onclick="__rtab(\'' + l.id + '\',\'' + r.id + '\')">' + esc(shortName(r.name)) + '</button>'
     ).join('');
 
-    const gal = (l.gallery || []).map(src => '<img src="' + src + '" alt="' + l.name + ' 사진" loading="lazy">').join('');
+    const ph = photos(l);
+    const gal = ph.slice(0, 9).map((src, i) =>
+      '<button type="button" data-open-photo="' + l.id + '" data-idx="' + i + '" aria-label="사진 ' + (i+1) + ' 크게 보기">' +
+        '<img src="' + src + '" alt="' + esc(l.name) + ' 사진 ' + (i+1) + '" loading="lazy">' +
+        (i === 8 && ph.length > 9 ? '<span class="more">+' + (ph.length - 9) + '</span>' : '') +
+      '</button>').join('');
 
     return '<h4>객실 ' + l.rooms.length + '종 · ' + dLabel(state.date) + '(' + WD[state.date] + ') 기준</h4>' +
       rooms +
@@ -582,12 +642,16 @@
       '<div class="rtabs">' + tabs + '</div>' +
       '<div class="cal">' + cal + '</div>' +
       '<h4 style="margin-top:14px">숙소 정보</h4>' +
-      '<div class="info-line"><b>주소</b> ' + (l.addr || '—') + '</div>' +
-      '<div class="info-line"><b>전화</b> ' + (l.tel || '—') + '</div>' +
-      (l.homepage ? '<div class="info-line"><b>홈페이지</b> <a href="' + l.homepage + '" target="_blank" rel="noopener">' + l.homepage + '</a></div>' : '') +
-      (l.list_note ? '<div class="info-line"><b>제휴 안내</b> ' + l.list_note + '</div>' : '') +
-      '<div class="info-line"><b>입실/퇴실</b> ' + (room.cin||'—') + ' / ' + (room.cout||'—') + '</div>' +
-      (gal ? '<div class="gal">' + gal + '</div>' : '');
+      '<div class="info-line"><b>주소</b> ' + esc(l.addr || '—') + '</div>' +
+      '<div class="info-line"><b>전화</b> ' + esc(l.tel || '—') + '</div>' +
+      (l.homepage ? '<div class="info-line"><b>홈페이지</b> <a href="' + esc(l.homepage) + '" target="_blank" rel="noopener">' + esc(l.homepage) + '</a></div>' : '') +
+      (l.list_note ? '<div class="info-line"><b>제휴 안내</b> ' + esc(l.list_note) + '</div>' : '') +
+      '<div class="info-line"><b>입실/퇴실</b> ' + esc(room.cin||'—') + ' / ' + esc(room.cout||'—') + '</div>' +
+      (gal ? '<h4 style="margin-top:14px">사진 ' + ph.length + '장 <span style="font-weight:500">(누르면 크게 · 네이버 지도/해피한)</span></h4><div class="gal">' + gal + '</div>' : '') +
+      '<div class="btns" style="margin-top:10px">' +
+        '<button class="btn" data-share="' + l.id + '">🔗 공유 링크 복사</button>' +
+        '<a class="btn" href="' + naverPlace(l) + '" target="_blank" rel="noopener">네이버 지도 사진</a>' +
+      '</div>';
   }
 
   /* ---------- render ---------- */
@@ -601,20 +665,20 @@
     document.querySelectorAll('#modeSeg button').forEach(b =>
       b.classList.toggle('on', b.dataset.mode === state.mode));
 
-    renderBaseline();
-
     // 목록 계산
     let rows = D.lodges.map(l => ({ l, opt: optionFor(l, state.date) }));
 
-    // 필터
     if(state.area !== '전체') rows = rows.filter(x => x.l.group === state.area);
     if(state.cook) rows = rows.filter(x => x.opt ? x.opt.rooms.every(r => r.cook === '가능') : false);
-    rows = rows.filter(x => x.l.id !== BASE_ID);
     if(state.mode === 'one' && state.min4) rows = rows.filter(x => !!x.opt);
     if(!state.closed && !(state.mode === 'one' && !state.min4)) rows = rows.filter(x => !!x.opt);
 
-    // 정렬
-    const bopt = baseOption(state.date);
+    // 공유 링크로 열린 숙소는 필터와 상관없이 유지
+    if(state.pinned && !rows.some(x => x.l.id === state.pinned)){
+      const l = D.lodges.find(x => x.id === state.pinned);
+      if(l) rows.push({ l, opt: optionFor(l, state.date) });
+    }
+
     rows.sort((A,B) => {
       const a = A.opt, b = B.opt;
       if(!a && b) return 1; if(a && !b) return -1;
@@ -625,27 +689,20 @@
         const bv = Math.max.apply(null, b.rooms.map(r => r.sqm||0));
         return bv - av || a.cost - b.cost;
       }
-      if(state.sort === 'diff'){
-        const ad = bopt ? Math.abs(a.cost - bopt.cost) : a.cost;
-        const bd = bopt ? Math.abs(b.cost - bopt.cost) : b.cost;
-        return ad - bd;
-      }
       if(state.sort === 'days') return daysAvailable(B.l) - daysAvailable(A.l) || a.cost - b.cost;
       return 0;
     });
 
-    // 요약 (기준 숙소 포함, 지역·취사 필터만 반영)
+    // 요약 (지역·취사 필터만 반영)
     const sumRows = D.lodges.map(l => ({ l, opt: optionFor(l, state.date) }))
       .filter(x => state.area === '전체' || x.l.group === state.area)
       .filter(x => !state.cook || (x.opt && x.opt.rooms.every(r => r.cook === '가능')));
     const avail = sumRows.filter(x => x.opt);
     const cheapest = avail.slice().sort((a,b) => a.opt.cost - b.opt.cost)[0];
-    const elS = document.getElementById('smsum');
-    elS.innerHTML =
+    document.getElementById('smsum').innerHTML =
       '<div><span class="k">' + dFull(state.date) + ' · ' + (state.mode === 'two' ? '2인실 방 2개' : '4인 1실') + '</span><br>' +
       '<b>예약 가능 ' + avail.length + '곳</b>' +
-      (cheapest ? ' <span class="k">최저</span> <b>' + won(cheapest.opt.cost) + '</b> <span class="k">' + cheapest.l.name + '</span>' : '') +
-      (bopt ? ' <span class="k">· 기준 낙조캐슬 ' + won(bopt.cost) + '</span>' : ' <span class="k">· 기준 낙조캐슬 2실 불가</span>') +
+      (cheapest ? ' <span class="k">최저</span> <b>' + won(cheapest.opt.cost) + '</b> <span class="k">' + esc(cheapest.l.name) + '</span>' : '') +
       '</div>';
 
     // 카드
@@ -659,13 +716,19 @@
     // 상세 내용 채우기
     rows.forEach(x => {
       const el = document.getElementById('detail-' + x.l.id);
-      if(el && x.l) el.innerHTML = detailHTML(x.l);
+      if(el) el.innerHTML = detailHTML(x.l);
     });
 
-    renderCmp(bopt);
+    // 슬라이드 위치 복원 + 상태 반영
+    requestAnimationFrame(() => {
+      rows.forEach(x => restoreSlide(x.l.id));
+      if(state.focus) flashCard(state.focus);
+    });
+
+    renderCmp();
   }
 
-  function renderCmp(bopt){
+  function renderCmp(){
     const head = '<thead><tr><th>숙소</th>' + QUICK.map(d => '<th>' + dLabel(d) + '<br>' + WD[d] + '</th>').join('') + '</tr></thead>';
     let rows = D.lodges.slice();
     if(state.area !== '전체') rows = rows.filter(l => l.group === state.area);
@@ -674,11 +737,181 @@
         const o = optionFor(l, d);
         return '<td class="' + (o ? '' : 'x') + '">' + (o ? man(o.cost) : '—') + '</td>';
       }).join('');
-      return '<tr class="' + (l.id === BASE_ID ? 'base' : '') + '"><td>' + l.name + '</td>' + cells + '</tr>';
+      return '<tr><td>' + esc(l.name) + '</td>' + cells + '</tr>';
     }).join('');
     document.getElementById('cmpTbl').innerHTML = head + '<tbody>' + body + '</tbody>';
     document.getElementById('cmpNote').textContent =
       (state.mode === 'two' ? '2인실 방 2개 합계' : '4인 1실 합계') + ' · 1박 기준 · 토요일은 주말 요금, 일요일은 주중 요금이 적용된 실제 달력 금액입니다.';
+  }
+
+  /* ---------- inline slider ---------- */
+  function slideEl(id){ return document.querySelector('.slides[data-slides="' + id + '"]'); }
+  function slideIndex(id){
+    const el = slideEl(id);
+    if(!el || !el.clientWidth) return state.slide[id] || 0;
+    return Math.round(el.scrollLeft / el.clientWidth);
+  }
+  function setSlideUI(id, idx){
+    const card = document.getElementById('card-' + id);
+    if(!card) return;
+    const n = card.querySelectorAll('.slides img').length;
+    card.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i === idx));
+    const prev = card.querySelector('.snav.prev'), next = card.querySelector('.snav.next');
+    if(prev) prev.disabled = idx <= 0;
+    if(next) next.disabled = idx >= n - 1;
+  }
+  function goSlide(id, idx, smooth){
+    const el = slideEl(id);
+    if(!el) return;
+    const n = el.querySelectorAll('img').length;
+    idx = Math.max(0, Math.min(n - 1, idx));
+    el.scrollTo({ left: idx * el.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    state.slide[id] = idx;
+    setSlideUI(id, idx);
+  }
+  function restoreSlide(id){
+    const el = slideEl(id);
+    if(!el) return;
+    const idx = state.slide[id] || 0;
+    if(idx > 0) el.scrollLeft = idx * el.clientWidth;
+    setSlideUI(id, idx);
+  }
+
+  /* ---------- gallery modal ---------- */
+  const gm = {
+    el: null, lid: null, idx: 0,
+    init(){
+      this.el = document.getElementById('gmodal');
+      this.slides = document.getElementById('gmSlides');
+      this.thumbs = document.getElementById('gmThumbs');
+      this.title = document.getElementById('gmTitle');
+      this.prev = document.getElementById('gmPrev');
+      this.next = document.getElementById('gmNext');
+
+      document.getElementById('gmClose').addEventListener('click', () => this.close());
+      this.prev.addEventListener('click', () => this.go(this.idx - 1));
+      this.next.addEventListener('click', () => this.go(this.idx + 1));
+      this.el.addEventListener('click', e => { if(e.target === this.el || e.target.classList.contains('gm-stage')) this.close(); });
+      this.slides.addEventListener('scroll', () => {
+        const w = this.slides.clientWidth || 1;
+        const i = Math.round(this.slides.scrollLeft / w);
+        if(i !== this.idx) this.mark(i);
+      }, { passive: true });
+      this.thumbs.addEventListener('click', e => {
+        const b = e.target.closest('button[data-idx]');
+        if(b) this.go(+b.dataset.idx);
+      });
+      document.addEventListener('keydown', e => {
+        if(!this.el.classList.contains('open')) return;
+        if(e.key === 'Escape') this.close();
+        else if(e.key === 'ArrowLeft') this.go(this.idx - 1);
+        else if(e.key === 'ArrowRight') this.go(this.idx + 1);
+      });
+    },
+    open(lid, idx){
+      const l = D.lodges.find(x => x.id === lid);
+      if(!l) return;
+      const ph = photos(l);
+      this.lid = lid;
+      this.title.innerHTML = esc(l.name) + '<span>' + (idx + 1) + ' / ' + ph.length + '</span>';
+      this.slides.innerHTML = ph.map((src, i) =>
+        '<div class="gm-slide"><img src="' + src + '" alt="' + esc(l.name) + ' 사진 ' + (i+1) + '"' + (i > 1 ? ' loading="lazy"' : '') + '></div>'
+      ).join('');
+      this.thumbs.innerHTML = ph.map((src, i) =>
+        '<button data-idx="' + i + '" class="' + (i === idx ? 'on' : '') + '" aria-label="' + (i+1) + '번째 사진"><img src="' + src + '" alt="" loading="lazy"></button>'
+      ).join('');
+      this.el.classList.add('open');
+      document.body.classList.add('lock');
+      this.idx = idx;
+      requestAnimationFrame(() => {
+        const w = this.slides.clientWidth;
+        this.slides.scrollLeft = idx * w;
+        this.mark(idx);
+      });
+      setHash(lid);
+    },
+    mark(i){
+      const n = this.slides.children.length;
+      this.idx = Math.max(0, Math.min(n - 1, i));
+      this.title.innerHTML = esc((D.lodges.find(x => x.id === this.lid) || {}).name || '') + '<span>' + (this.idx + 1) + ' / ' + n + '</span>';
+      this.thumbs.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === this.idx));
+      this.prev.disabled = this.idx <= 0;
+      this.next.disabled = this.idx >= n - 1;
+      const tb = this.thumbs.querySelectorAll('button')[this.idx];
+      if(tb) {
+        const left = tb.offsetLeft - this.thumbs.clientWidth/2 + tb.clientWidth/2;
+        this.thumbs.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+      if(state.slide[this.lid] !== this.idx){ state.slide[this.lid] = this.idx; setSlideUI(this.lid, this.idx); }
+    },
+    go(i){
+      if(this.slides.children.length < 1) return;
+      i = Math.max(0, Math.min(this.slides.children.length - 1, i));
+      this.slides.scrollTo({ left: i * this.slides.clientWidth, behavior: 'smooth' });
+      this.mark(i);
+    },
+    close(){
+      this.el.classList.remove('open');
+      document.body.classList.remove('lock');
+      const lid = this.lid;
+      this.lid = null;
+      if(!lid) return;
+      if(state.open[lid]) setHash(lid); else setHash(null);
+    }
+  };
+
+  /* ---------- hash / share ---------- */
+  function setHash(id){
+    if(id) history.replaceState(null, '', location.pathname + location.search + '#stay=' + id);
+    else history.replaceState(null, '', location.pathname + location.search);
+  }
+  function parseHash(){
+    const m = (location.hash || '').match(/stay=([A-Za-z0-9_-]+)/);
+    return m ? m[1] : null;
+  }
+  function applyHash(){
+    const id = parseHash();
+    if(!id){ state.pinned = null; state.focus = null; return; }
+    const l = D.lodges.find(x => x.id === id);
+    if(!l) return;
+    state.pinned = id;
+    state.open[id] = true;
+    render();
+    state.focus = id;
+    requestAnimationFrame(() => {
+      const card = document.getElementById('card-' + id);
+      if(card){
+        card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        card.classList.add('flash');
+        setTimeout(() => card.classList.remove('flash'), 2200);
+      }
+    });
+  }
+  function flashCard(id){ setSlideUI(id, state.slide[id] || 0); }
+
+  function toast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt).then(() => true).catch(() => fallbackCopy(txt));
+    }
+    return Promise.resolve(fallbackCopy(txt));
+  }
+  function fallbackCopy(txt){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
   }
 
   /* ---------- global hooks ---------- */
@@ -687,23 +920,101 @@
     state.open[id] = !state.open[id];
     const el = document.getElementById('detail-' + id);
     const card = document.getElementById('card-' + id);
+    if(!el || !card) return;
     el.classList.toggle('open', !!state.open[id]);
-    card.querySelector('.btn.main').textContent = state.open[id] ? '상세 닫기' : '객실·달력 상세';
+    const btn = card.querySelector('.btn.main');
+    if(btn) btn.textContent = state.open[id] ? '상세 닫기' : '객실·달력 상세';
+    if(state.open[id]) setHash(id);
+    else if(!gm.el.classList.contains('open')){ setHash(null); state.pinned = null; }
   };
   window.__rtab = function(lid, rid){
     state.rt[lid] = rid;
     const l = D.lodges.find(x => x.id === lid);
-    document.getElementById('detail-' + lid).innerHTML = detailHTML(l);
+    const el = document.getElementById('detail-' + lid);
+    if(l && el) el.innerHTML = detailHTML(l);
   };
+  window.__photo = function(lid, idx){ gm.open(lid, idx || 0); };
+
+  /* ---------- thumb interaction (tap vs swipe) ---------- */
+  const ptr = { x:0, y:0, t:0, id:null, moved:false };
+  document.getElementById('list').addEventListener('pointerdown', e => {
+    const slides = e.target.closest('.slides');
+    if(!slides) return;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = Date.now();
+    ptr.id = slides.dataset.slides; ptr.moved = false;
+  }, { passive: true });
+  document.getElementById('list').addEventListener('pointermove', e => {
+    if(!ptr.id) return;
+    if(Math.abs(e.clientX - ptr.x) > 8 || Math.abs(e.clientY - ptr.y) > 8) ptr.moved = true;
+  }, { passive: true });
+  document.getElementById('list').addEventListener('pointerup', e => {
+    if(!ptr.id) return;
+    const id = ptr.id, moved = ptr.moved;
+    ptr.id = null;
+    if(moved) return;                     // 스와이프였으면 모달 열지 않음
+    if(e.target.closest('.snav') || e.target.closest('.dot')) return;  // 버튼은 따로 처리
+    gm.open(id, slideIndex(id));
+  });
+  document.getElementById('list').addEventListener('pointercancel', () => { ptr.id = null; });
+  document.getElementById('list').addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    const lid = card ? card.id.replace('card-','') : null;
+    const nav = e.target.closest('.snav');
+    if(nav && lid){
+      e.preventDefault(); e.stopPropagation();
+      goSlide(lid, slideIndex(lid) + (+nav.dataset.nav), true);
+      return;
+    }
+    const dot = e.target.closest('.dot');
+    if(dot && lid){ e.preventDefault(); e.stopPropagation(); goSlide(lid, +dot.dataset.go, true); return; }
+    const share = e.target.closest('[data-share]');
+    if(share){
+      const sid = share.dataset.share;
+      const url = PAGE_BASE + '#stay=' + sid;
+      copyText(url).then(ok => toast(ok ? '링크를 복사했어요 · ' + url : '복사 실패 — 주소창의 링크를 복사해 주세요'));
+      return;
+    }
+    const gp = e.target.closest('[data-open-photo]');
+    if(gp){ gm.open(gp.dataset.openPhoto, +gp.dataset.idx || 0); }
+  });
+  // 슬라이드 스크롤 → 도트/화살표 갱신
+  let scrollTimer = null;
+  document.getElementById('list').addEventListener('scroll', e => {
+    const el = e.target.closest ? e.target.closest('.slides') : null;
+    if(!el) return;
+    const id = el.dataset.slides;
+    const idx = Math.round(el.scrollLeft / (el.clientWidth || 1));
+    state.slide[id] = idx;
+    setSlideUI(id, idx);
+  }, true);
 
   /* ---------- init ---------- */
+  gm.init();
   document.querySelectorAll('#modeSeg button').forEach(b => {
     b.onclick = () => { state.mode = b.dataset.mode; state.open = {}; render(); };
   });
   document.getElementById('genAt').textContent = '수집 ' + D.generated;
   document.getElementById('genAt2').textContent = '수집 ' + D.generated;
   buildSelects();
+
+  const deep = parseHash();
+  if(deep){
+    const l = D.lodges.find(x => x.id === deep);
+    if(l){ state.pinned = deep; state.open[deep] = true; state.focus = deep; }
+  }
   render();
+  if(deep){
+    setTimeout(() => {
+      const card = document.getElementById('card-' + deep);
+      if(card){
+        card.scrollIntoView({ block: 'start', behavior: 'auto' });
+        card.classList.add('flash');
+        setTimeout(() => card.classList.remove('flash'), 2400);
+      }
+    }, 60);
+  }
+
+  window.addEventListener('hashchange', applyHash);
 })();
 </script>
 </body>

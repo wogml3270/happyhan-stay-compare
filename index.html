@@ -118,8 +118,12 @@
     background:rgba(15,47,79,.82);color:#fff;font-size:11px;font-weight:800;
     padding:3px 9px;border-radius:999px;display:flex;align-items:center;gap:4px;pointer-events:none
   }
-  .dots{position:absolute;left:8px;bottom:10px;z-index:2;display:flex;gap:4px;align-items:center;pointer-events:auto}
-  .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);border:0;padding:0;cursor:pointer;transition:.15s}
+  .dots{position:absolute;left:8px;bottom:8px;z-index:2;display:flex;gap:4px;align-items:center;pointer-events:auto}
+  .dot{
+    width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);border:0;padding:0;
+    cursor:pointer;transition:.15s;position:relative
+  }
+  .dot::after{content:'';position:absolute;inset:-9px}   /* 손가락 터치 영역 */
   .dot.on{background:#fff;width:16px;border-radius:3px}
 
   .card-body{padding:12px 14px 14px}

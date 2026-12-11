@@ -79,9 +79,49 @@
 
   /* ---------- cards ---------- */
   .list{display:flex;flex-direction:column;gap:12px}
-  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:12px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:12px;position:relative}
   .card.closed{opacity:.62}
   .card.flash{outline:3px solid var(--gold);outline-offset:-3px}
+
+  /* ---------- premium card ---------- */
+  .card.prem{
+    background:linear-gradient(180deg,#fffdf6 0%,#fef7e4 46%,#fdf3dd 100%);
+    border:1px solid #e8cf95;
+    box-shadow:0 1px 2px rgba(150,108,10,.10),0 9px 24px rgba(150,108,10,.15)
+  }
+  .card.prem::before{
+    content:'';position:absolute;left:0;right:0;top:0;height:4px;z-index:5;pointer-events:none;
+    background:linear-gradient(90deg,#b8860b 0%,#e2bd5a 38%,#f8ebbe 58%,#c99a24 100%)
+  }
+  .card.prem .thumb{background:#efe0bd}
+  .card.prem .card-top h3{color:#4a3507}
+  .card.prem .loc{color:#7c6428}
+  .card.prem .kindline{color:#5a4210}
+  .card.prem .breakline{color:#6f5a24}
+  .card.prem .cost strong{color:#8a5c00}
+  .card.prem .cost.free strong{color:var(--green)}
+  .card.prem .cost span{color:#7c6428}
+  .card.prem .q4{background:rgba(255,255,255,.72);border-color:#ecdcb2}
+  .card.prem .q4 b{color:#7a5c18}
+  .card.prem .q4 i{color:#8a5c00}
+  .card.prem .q4.on{background:#fdf0cf;border-color:#c79a20}
+  .card.prem .sp{background:rgba(255,255,255,.7);color:#5c4a1c}
+  .card.prem .sp.ok{background:#e7f6ee;color:#116b4a}
+  .card.prem .sp.warn{background:#fdecea;color:#a13526}
+  .card.prem .cond{background:rgba(255,255,255,.72);border-color:#eeddb8}
+  .card.prem .cond b{color:#7c6428}
+  .card.prem .cond.free{background:#eaf7f0;border-color:#c8e8d7}
+  .card.prem .detail{background:#fffcf2;border-top-color:#eeddb8}
+  .card.prem .detail h4{color:#7c6428}
+  .card.prem .roomrow{background:#fffdf7;border-color:#eeddb8}
+  .card.prem .roomrow .rc{color:#8a5c00}
+  .card.prem .btn{background:rgba(255,255,255,.85);border-color:#e6d4a9;color:#5c4a1c}
+  .card.prem .btn.main{background:#8a6100;border-color:#8a6100;color:#fff}
+  .card.prem .btn.favbtn.on{background:#fdeef3;border-color:#f0c2cf;color:#a3233f}
+  .prem-tag{
+    display:inline-block;vertical-align:2px;margin-left:7px;font-size:9.5px;font-weight:900;letter-spacing:.09em;
+    color:#6b4a00;background:linear-gradient(135deg,#f9e6ac,#eccb76);border:1px solid #dfbe66;border-radius:5px;padding:1px 5px;line-height:1.45
+  }
 
   /* ---------- inline photo slider ---------- */
   .thumb{position:relative;background:#dde5ee}
@@ -109,7 +149,7 @@
   .snav[disabled]{opacity:.25;pointer-events:none}
   .badges{position:absolute;left:9px;top:9px;display:flex;gap:5px;flex-wrap:wrap;max-width:calc(100% - 18px);z-index:2;pointer-events:none}
   .bdg{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.94);color:#28405a}
-  .bdg.prem{background:#f4e2a8;color:#6b4e05}
+  .bdg.prem{background:linear-gradient(135deg,#f9e6ac,#e3bf63);color:#5a3d00;box-shadow:0 1px 4px rgba(74,50,0,.22)}
   .bdg.win{background:#fbdcd6;color:#8f2416}
   .bdg.d30{background:#dfe9fb;color:#1b3f77}
   .rank{position:absolute;right:9px;top:9px;background:rgba(15,47,79,.88);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;z-index:2;pointer-events:none}
@@ -127,8 +167,9 @@
   .dot.on{background:#fff;width:16px;border-radius:3px}
 
   .card-body{padding:12px 14px 14px}
-  .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-  .card-top h3{margin:0;font-size:16.5px;letter-spacing:-.2px;line-height:1.25}
+  .card-top{display:flex;justify-content:space-between;gap:8px 10px;align-items:flex-start;flex-wrap:wrap}
+  .card-top>div:first-child{min-width:0;flex:1 1 150px}
+  .card-top h3{margin:0;font-size:16.5px;letter-spacing:-.2px;line-height:1.25;overflow-wrap:anywhere}
   .card-top .loc{font-size:11.5px;color:var(--sub);margin-top:3px}
   .cost{text-align:right;flex:0 0 auto}
   .cost strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.4px;color:var(--brand);white-space:nowrap}
@@ -246,7 +287,7 @@
   body.hasfav .toast{bottom:98px}
 
   /* ---------- table view ---------- */
-  .tblwrap{overflow:hidden}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   table.cmp{width:100%;border-collapse:collapse;font-size:11.5px}
   table.cmp th,table.cmp td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
   table.cmp th:first-child,table.cmp td:first-child{text-align:left;white-space:normal;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis}
@@ -324,12 +365,59 @@
   .gm-thumbs button.on{border-color:#fff;opacity:1}
   .gm-thumbs img{width:100%;height:100%;object-fit:cover}
 
+  /* ---------- responsive: tablet / desktop ---------- */
   @media(min-width:720px){
     .hero h1{font-size:24px}
-    .card{display:grid;grid-template-columns:300px 1fr}
-    .thumb{height:100%}
-    .slides img{height:100%;aspect-ratio:auto;min-height:200px}
-    .detail{border-top:1px solid var(--line)}
+    .card{
+      display:grid;grid-template-columns:300px minmax(0,1fr);
+      grid-template-areas:"thumb body" "detail detail";align-items:stretch
+    }
+    .thumb{grid-area:thumb;height:100%;min-height:230px}
+    .thumb .slider{position:absolute;inset:0}
+    .slides{height:100%}
+    .slides img{height:100%;width:100%;aspect-ratio:auto;object-fit:cover}
+    .card-body{grid-area:body;min-width:0;align-self:start}
+    .detail{grid-area:detail;border-top:1px solid var(--line)}
+    .rooms{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+    .rooms .roomrow{margin-bottom:0}
+    .gal{grid-template-columns:repeat(4,1fr)}
+  }
+  @media(min-width:1080px){
+    .wrap,.hero-in{max-width:1060px}
+    .wrap{padding:0 18px 96px}
+    .card{grid-template-columns:340px minmax(0,1fr)}
+    .cal{grid-template-columns:repeat(8,1fr);gap:6px}
+    .cd{padding:7px 5px}
+    .cd b{font-size:12px}
+    .cd i{font-size:11.5px}
+    .detail{padding:16px 18px 20px}
+    .card-body{padding:14px 16px 16px}
+    .gal{grid-template-columns:repeat(5,1fr)}
+    .favbar-in{max-width:1060px}
+  }
+  /* ---------- responsive: small phones ---------- */
+  @media(max-width:400px){
+    .wrap{padding:0 11px 86px}
+    .hero{padding:18px 13px 15px}
+    .hero h1{font-size:18.5px}
+    .panel{padding:12px}
+    .seg button{font-size:12.5px;padding:8px 4px}
+    .seg button small{font-size:10px}
+    .chip{min-width:56px;padding:7px 10px;font-size:12.5px}
+    .quick4{gap:5px}
+    .q4 b{font-size:10px}
+    .q4 i{font-size:11.5px}
+    .btn{min-width:72px;font-size:12px;padding:9px 5px}
+    .card-top h3{font-size:15.5px}
+    .cost strong{font-size:18.5px}
+    .smsum b{font-size:15px}
+    .favbar-in{gap:6px}
+    .favcnt{font-size:12px;flex:1 1 84px}
+    .fb{padding:8px 9px;font-size:12px}
+    .gmodal .gm-head{padding-left:11px;padding-right:11px}
+    .gm-thumbs{padding-left:9px;padding-right:9px}
+    table.cmp th:first-child,table.cmp td:first-child{max-width:88px}
+    table.cmp th,table.cmp td{padding:7px 3px}
   }
 </style>
 </head>
@@ -398,7 +486,8 @@
       <li><b>이용권</b>이 기본 숙박비를 커버하므로, 위 금액은 <b>실제로 더 내는 추가금</b>입니다. 해피한 달력에 표시되는 금액이 ‘객실 추가요금(1박)’입니다.</li>
       <li><b>이용권 차감</b>은 1박 기준입니다 — <b>2인실 방 2개</b> 모드는 1박에 <b>2박</b>, <b>4인 1실</b> 모드는 1박에 <b>1박</b>이 차감됩니다(상단 파란 안내 배지).</li>
       <li><b>무료 0원</b>은 그 날짜 달력의 객실 추가요금이 0원이라는 뜻이고, 카드의 <b>결제·인원추가·예약 조건</b>은 객실 상세의 원문을 짧게 줄인 것입니다.</li>
-      <li><b>찜</b>과 <b>카톡 요약</b>은 이 브라우저에만 저장됩니다(localStorage). 찜한 숙소가 있으면 화면 아래에 요약 복사 바가 뜨고, ‘카톡 요약 복사’는 현재 날짜·모드 기준 금액과 숙소별 링크를 복사합니다.</li>
+      <li><b>찜</b>은 이 브라우저에만 저장됩니다(localStorage). 찜한 숙소가 있으면 화면 아래에 공유 바가 뜨고, <b>찜한 N곳 카톡 공유</b>는 찜한 숙소를 한 번에 복사합니다.</li>
+      <li><b>카톡 공유</b>는 찜 여부와 상관없이 그 숙소 1곳의 요약(현재 날짜·모드 기준 객실 구성·추가금·링크)을 복사합니다. 혼자 보내든 여러 곳을 찜해 보내든 같은 형식이라, 복사한 글을 카톡에 그대로 붙여넣으면 됩니다.</li>
       <li><b>2인실 방 2개</b> 모드 = 2인 기준 객실 2개 값. <b>같은 타입 2실</b>은 해피한 예약 화면에서 방개수 2로 견적이 잡히는 경우만 가능 표시(재고 1실이면 불가). 같은 타입 2실이 안 되면 <b>서로 다른 타입 1실씩</b> 조합으로 계산합니다.</li>
       <li><b>4인 1실</b> 모드 = 한 객실에 4명. 기준인원 초과분은 1인 1박당 인원추가금으로 더했습니다.</li>
       <li>요금은 <b>1박 기준</b>입니다. 일요일 입실은 주중 요금, 토요일 입실은 주말 요금이 적용됩니다(사이트 달력 기준).</li>
@@ -421,7 +510,7 @@
   <div class="favbar-in">
     <div class="favcnt">❤️ 찜한 숙소 <b id="favN">0</b>곳</div>
     <button type="button" class="fb" id="favOnlyBtn">찜만 보기</button>
-    <button type="button" class="fb main" id="favCopyBtn">카톡 요약 복사</button>
+    <button type="button" class="fb main" id="favCopyBtn">카톡 공유</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -447,7 +536,6 @@
   const DATES = D.dates, WD = D.wd;
   const QUICK = ['2027-01-02','2027-01-03','2027-01-09','2027-01-10'];
   const AREA_LABEL = ['전체','강화','가평','양평','영종도·송도','기타'];
-  const PAGE_BASE = location.origin + location.pathname;
   const SHARE_BASE = 'https://wogml3270.github.io/happyhan-stay-compare/';
   const FAV_KEY = 'happyhan.favs.v1';
 
@@ -678,7 +766,7 @@
       ph.map((_, i) => '<button class="dot' + (i === 0 ? ' on' : '') + '" data-go="' + i + '" aria-label="' + (i+1) + '번째 사진"></button>').join('') +
       '</div>' : '';
 
-    return '<article class="card' + (opt ? '' : ' closed') + '" id="card-' + l.id + '">' +
+    return '<article class="card' + (l.premium ? ' prem' : '') + (opt ? '' : ' closed') + '" id="card-' + l.id + '">' +
       '<div class="thumb" data-lodge="' + l.id + '">' +
         '<div class="slider">' +
           '<div class="slides" data-slides="' + l.id + '">' + imgs + '</div>' +
@@ -691,7 +779,7 @@
       '</div>' +
       '<div class="card-body">' +
         '<div class="card-top">' +
-          '<div><h3>' + esc(l.name) + '</h3><div class="loc">' + esc(l.area) + (l.tagline ? ' · ' + esc(l.tagline) : '') + '</div></div>' +
+          '<div><h3>' + esc(l.name) + (l.premium ? '<span class="prem-tag">PREMIUM</span>' : '') + '</h3><div class="loc">' + esc(l.area) + (l.tagline ? ' · ' + esc(l.tagline) : '') + '</div></div>' +
           (opt
             ? '<div class="cost' + (opt.cost === 0 ? ' free' : '') + '"><strong>' + won(opt.cost) + '</strong><span>' + (opt.cost === 0 ? '무료 · ' : '') + (state.mode === 'two' ? '2인실 2개' : '4인 1실') + ' · ' + dstr + '</span></div>'
             : '<div class="cost closed"><strong>' + dstr + ' 예약 불가</strong><span>다른 날짜를 확인하세요</span></div>') +
@@ -705,7 +793,7 @@
         '<div class="btns">' +
           '<button class="btn main" onclick="__toggle(\'' + l.id + '\')">' + (isOpen ? '상세 닫기' : '객실·달력 상세') + '</button>' +
           '<button class="btn favbtn' + (isFav ? ' on' : '') + '" data-fav="' + l.id + '" aria-pressed="' + (isFav ? 'true' : 'false') + '">' + (isFav ? '❤️ 찜됨' : '🤍 찜') + '</button>' +
-          '<button class="btn" data-share="' + l.id + '">🔗 공유</button>' +
+          '<button class="btn" data-share="' + l.id + '">💬 카톡 공유</button>' +
           '<a class="btn" href="' + naverPlace(l) + '" target="_blank" rel="noopener">네이버 지도</a>' +
           '<a class="btn" href="' + hhanUrl(l) + '" target="_blank" rel="noopener">해피한에서 보기</a>' +
         '</div>' +
@@ -759,7 +847,7 @@
       '</button>').join('');
 
     return '<h4>객실 ' + l.rooms.length + '종 · ' + dLabel(state.date) + '(' + WD[state.date] + ') 기준</h4>' +
-      rooms +
+      '<div class="rooms">' + rooms + '</div>' +
       '<h4 style="margin-top:14px">객실별 1월 달력 <span style="font-weight:500">(숫자 = 객실 추가요금/1박)</span></h4>' +
       '<div class="rtabs">' + tabs + '</div>' +
       '<div class="cal">' + cal + '</div>' +
@@ -771,7 +859,7 @@
       '<div class="info-line"><b>입실/퇴실</b> ' + esc(room.cin||'—') + ' / ' + esc(room.cout||'—') + '</div>' +
       (gal ? '<h4 style="margin-top:14px">사진 ' + ph.length + '장 <span style="font-weight:500">(누르면 크게 · 네이버 지도/해피한)</span></h4><div class="gal">' + gal + '</div>' : '') +
       '<div class="btns" style="margin-top:10px">' +
-        '<button class="btn" data-share="' + l.id + '">🔗 공유 링크 복사</button>' +
+        '<button class="btn main" data-share="' + l.id + '">💬 카톡 공유</button>' +
         '<a class="btn" href="' + naverPlace(l) + '" target="_blank" rel="noopener">네이버 지도 사진</a>' +
       '</div>';
   }
@@ -1082,6 +1170,8 @@
     }
     const ob = document.getElementById('favOnlyBtn');
     if(ob){ ob.classList.toggle('on', state.favOnly); ob.textContent = state.favOnly ? '전체 보기' : '찜만 보기'; }
+    const cb = document.getElementById('favCopyBtn');
+    if(cb) cb.textContent = n ? '찜한 ' + n + '곳 카톡 공유' : '카톡 공유';
   }
   function toggleFav(id){
     const l = D.lodges.find(x => x.id === id);
@@ -1092,36 +1182,47 @@
     else { syncFavUI(id); syncFavBar(); }
     toast(state.favs.has(id) ? '찜했어요 · ' + l.name : '찜을 뺐어요');
   }
-  function summaryText(){
-    const list = favLodges();
-    const lines = [
-      '[해피한 4인 숙소 비교] ' + dLabel(state.date) + '(' + WD[state.date] + ') · ' + (state.mode === 'two' ? '2인실 방 2개' : '4인 1실'),
+  function shareHeader(){
+    return '[해피한 4인 숙소 비교] ' + dLabel(state.date) + '(' + WD[state.date] + ') · ' + (state.mode === 'two' ? '2인실 방 2개' : '4인 1실');
+  }
+  function lodgeBlock(l, i){
+    const opt = optionFor(l, state.date);
+    const out = [(i + 1) + '. ' + l.name + ' · ' + l.area];
+    if(opt){
+      let kind = kindText(opt, state.mode).kind;
+      if(opt.kind === 'mix') kind = '서로 다른 타입 1실씩 · ' + shortName(opt.rooms[0].name) + ' + ' + shortName(opt.rooms[1].name);
+      out.push('   객실: ' + kind);
+      out.push('   추가금: ' + (opt.cost === 0 ? '0원 (무료)' : won(opt.cost)));
+    }else{
+      out.push('   객실: 이 날짜 예약 불가');
+    }
+    out.push('   ' + SHARE_BASE + '#stay=' + l.id);
+    return out.join('\n');
+  }
+  // 단일 숙소 공유와 찜 여러 곳 공유가 같은 포맷을 쓰도록 통일
+  function shareText(list){
+    const head = [
+      shareHeader(),
       '이용권 ' + (state.mode === 'two' ? '2박' : '1박') + ' 차감 (1박 기준) · 금액은 1박 추가금',
       ''
-    ];
-    list.forEach((l, i) => {
-      const opt = optionFor(l, state.date);
-      lines.push((i + 1) + '. ' + l.name + ' · ' + l.area);
-      if(opt){
-        let kind = kindText(opt, state.mode).kind;
-        if(opt.kind === 'mix') kind = '서로 다른 타입 1실씩 · ' + shortName(opt.rooms[0].name) + ' + ' + shortName(opt.rooms[1].name);
-        lines.push('   객실: ' + kind);
-        lines.push('   추가금: ' + (opt.cost === 0 ? '0원 (무료)' : won(opt.cost)));
-      }else{
-        lines.push('   객실: 이 날짜 예약 불가');
-      }
-      lines.push('   ' + SHARE_BASE + '#stay=' + l.id);
-      if(i < list.length - 1) lines.push('');
+    ].join('\n');
+    return head + '\n' + list.map((l, i) => lodgeBlock(l, i)).join('\n\n');
+  }
+  function copyShare(text, okMsg){
+    copyText(text).then(ok => {
+      if(ok) toast(okMsg);
+      else window.prompt('자동 복사가 막혔어요. 아래 글을 길게 눌러 복사해 주세요.', text);
     });
-    return lines.join('\n');
+  }
+  function shareLodge(id){
+    const l = D.lodges.find(x => x.id === id);
+    if(!l) return;
+    copyShare(shareText([l]), '카톡 공유 요약을 복사했어요 · 카톡에 붙여넣기');
   }
   function copySummary(){
     if(!state.favs.size){ toast('찜한 숙소가 없어요. 카드의 🤍 찜을 눌러 담아 보세요.'); return; }
-    const txt = summaryText();
-    copyText(txt).then(ok => {
-      if(ok) toast('찜한 ' + state.favs.size + '곳 카톡 요약을 복사했어요 · 카톡에 붙여넣기');
-      else window.prompt('자동 복사가 막혔어요. 아래 글을 길게 눌러 복사해 주세요.', txt);
-    });
+    const list = favLodges();
+    copyShare(shareText(list), '찜한 ' + list.length + '곳 카톡 공유를 복사했어요 · 카톡에 붙여넣기');
   }
 
   /* ---------- global hooks ---------- */
@@ -1178,12 +1279,7 @@
     const dot = e.target.closest('.dot');
     if(dot && lid){ e.preventDefault(); e.stopPropagation(); goSlide(lid, +dot.dataset.go, true); return; }
     const share = e.target.closest('[data-share]');
-    if(share){
-      const sid = share.dataset.share;
-      const url = PAGE_BASE + '#stay=' + sid;
-      copyText(url).then(ok => toast(ok ? '링크를 복사했어요 · ' + url : '복사 실패 — 주소창의 링크를 복사해 주세요'));
-      return;
-    }
+    if(share){ e.preventDefault(); e.stopPropagation(); shareLodge(share.dataset.share); return; }
     const fav = e.target.closest('[data-fav]');
     if(fav){ e.preventDefault(); e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
     const gp = e.target.closest('[data-open-photo]');

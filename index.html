@@ -362,6 +362,16 @@
     return cands[0];
   }
 
+  function closeReason(l){
+    if(state.mode === 'one'){
+      if(l.rooms.every(r => r.max < 4)) return '전 객실 최대 3인 이하 — 4인 1실 불가';
+      return '4인 1실 가능한 객실이 이 날짜에 마감입니다.';
+    }
+    const any2 = l.rooms.some(r => oneRoomTwo(r, state.date));
+    if(!any2) return '2인 기준 객실이 이 날짜에 모두 마감입니다.';
+    return '2인실 2개로 잡을 조합이 없습니다(재고 1실뿐이거나 마감).';
+  }
+
   const baseLodge = () => D.lodges.find(l => l.id === BASE_ID);
   const baseRoom  = () => baseLodge().rooms.find(r => r.id === BASE_ROOM);
   function baseOption(d, mode){
@@ -487,7 +497,7 @@
     if(maxSqm) sp.push('<span class="sp">' + maxSqm + '㎡ (' + (maxSqm/3.3058).toFixed(1) + '평)</span>');
     sp.push('<span class="sp ' + (cookOK ? 'ok' : 'warn') + '">취사 ' + (cookOK ? '가능' : '불가') + '</span>');
     sp.push('<span class="sp ' + (petOK ? 'ok' : '') + '">반려동물 ' + (petOK ? '가능' : '불가') + '</span>');
-    if(roomForSpec.cin) sp.push('<span class="sp">입실 ' + roomForSpec.cin.replace('오후 ','').replace('~','~') + '</span>');
+    if(roomForSpec.cin) sp.push('<span class="sp">입실 ' + roomForSpec.cin.replace('오후 ','').split('(')[0].trim() + '</span>');
 
     const badges = [];
     if(l.premium) badges.push('<span class="bdg prem">프리미엄</span>');
@@ -513,7 +523,7 @@
             : '<div class="cost closed"><strong>' + dstr + ' 예약 불가</strong><span>다른 날짜를 확인하세요</span></div>') +
         '</div>' +
         (opt ? '<div class="kindline">' + kt.kind + '</div><div class="breakline">' + kt.brk + '</div>' + diff
-             : '<div class="breakline" style="margin-top:6px">' + (state.mode === 'two' ? '2인실 2개' : '4인 1실') + ' 조건을 만족하는 객실이 이 날짜에 없습니다.</div>') +
+             : '<div class="breakline" style="margin-top:6px">' + closeReason(l) + '</div>') +
         '<div class="quick4">' + q4 + '</div>' +
         '<div class="specs">' + sp.join('') + '</div>' +
         (l.notice ? '<div class="breakline" style="color:#8f2416;margin-top:7px">※ ' + l.notice + '</div>' : '') +
@@ -599,8 +609,9 @@
     // 필터
     if(state.area !== '전체') rows = rows.filter(x => x.l.group === state.area);
     if(state.cook) rows = rows.filter(x => x.opt ? x.opt.rooms.every(r => r.cook === '가능') : false);
-    if(state.mode === 'one' && state.min4) rows = rows.filter(x => x.opt ? true : false);
-    if(!state.closed) rows = rows.filter(x => !!x.opt || x.l.id === BASE_ID);
+    rows = rows.filter(x => x.l.id !== BASE_ID);
+    if(state.mode === 'one' && state.min4) rows = rows.filter(x => !!x.opt);
+    if(!state.closed && !(state.mode === 'one' && !state.min4)) rows = rows.filter(x => !!x.opt);
 
     // 정렬
     const bopt = baseOption(state.date);
@@ -623,8 +634,11 @@
       return 0;
     });
 
-    // 요약
-    const avail = rows.filter(x => x.opt);
+    // 요약 (기준 숙소 포함, 지역·취사 필터만 반영)
+    const sumRows = D.lodges.map(l => ({ l, opt: optionFor(l, state.date) }))
+      .filter(x => state.area === '전체' || x.l.group === state.area)
+      .filter(x => !state.cook || (x.opt && x.opt.rooms.every(r => r.cook === '가능')));
+    const avail = sumRows.filter(x => x.opt);
     const cheapest = avail.slice().sort((a,b) => a.opt.cost - b.opt.cost)[0];
     const elS = document.getElementById('smsum');
     elS.innerHTML =

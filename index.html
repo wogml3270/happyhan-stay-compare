@@ -837,7 +837,7 @@
       (cheapest ? ' <span class="k">최저</span> <b>' + won(cheapest.opt.cost) + '</b> <span class="k">' + esc(cheapest.l.name) + '</span>' : '') +
       '</div>';
     const freeChipN = document.querySelector('#freeChip span');
-    if(freeChipN) freeChipN.textContent = freeN ? freeN + '곳 · 1박' : '없음';
+    if(freeChipN) freeChipN.textContent = freeN ? freeN + '곳' : '없음';
 
     // 카드
     let rank = 0;

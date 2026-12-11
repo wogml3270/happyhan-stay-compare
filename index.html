@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123a63">
+<title>해피한 4인 숙소 비교 · 2027년 1월</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --ink:#17202a; --sub:#5c6b7a; --line:#e3e8ee;
+    --brand:#1d4e89; --brand2:#2f7fd1; --gold:#b8860b; --red:#c0392b; --green:#127a53;
+    --radius:14px; --shadow:0 1px 2px rgba(16,32,48,.06),0 6px 18px rgba(16,32,48,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    font-size:15px; line-height:1.5; -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit}
+  a{color:var(--brand2);text-decoration:none}
+  .wrap{max-width:920px;margin:0 auto;padding:0 14px 90px}
+
+  /* ---------- header ---------- */
+  header.hero{
+    background:linear-gradient(160deg,#123a63 0%,#1d4e89 55%,#2f7fd1 100%);
+    color:#fff;padding:22px 16px 18px;margin-bottom:14px;
+  }
+  .hero-in{max-width:920px;margin:0 auto}
+  .hero h1{margin:0;font-size:20px;letter-spacing:-.3px;line-height:1.3}
+  .hero p{margin:6px 0 0;font-size:12.5px;color:#cfe0f2;line-height:1.5}
+  .hero .meta{margin-top:10px;font-size:11.5px;color:#a9c6e4;display:flex;gap:10px;flex-wrap:wrap}
+
+  /* ---------- controls ---------- */
+  .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+  .panel h2{font-size:13px;margin:0 0 10px;color:var(--sub);font-weight:700;letter-spacing:.02em}
+
+  .seg{display:flex;background:#eef2f7;border-radius:11px;padding:3px;gap:3px}
+  .seg button{
+    flex:1;border:0;background:transparent;padding:9px 6px;border-radius:9px;
+    font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer;transition:.15s;line-height:1.25
+  }
+  .seg button small{display:block;font-weight:500;font-size:10.5px;color:#8798a8;margin-top:2px}
+  .seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(16,32,48,.12)}
+  .seg button.on small{color:#4d7fb5}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;
+    font-size:13px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;
+    min-width:64px;line-height:1.15;color:#3d4b5a
+  }
+  .chip span{font-size:10.5px;font-weight:600;color:#8798a8;margin-top:2px}
+  .chip.on{border-color:var(--brand);background:#eaf2fb;color:var(--brand)}
+  .chip.on span{color:#4d7fb5}
+  .chip.off{opacity:.55}
+
+  .rowsep{border-top:1px dashed var(--line);margin:12px 0 10px}
+  .datepick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  select{
+    font:inherit;font-size:13.5px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);max-width:100%
+  }
+  .toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:#3d4b5a;cursor:pointer;user-select:none}
+  .toggle input{width:18px;height:18px;accent-color:var(--brand)}
+  .filters{display:flex;flex-wrap:wrap;gap:9px 14px;align-items:center;margin-top:10px}
+  .filters .grow{flex:1 1 150px}
+
+  .smsum{
+    background:#0f2f4f;color:#fff;border-radius:var(--radius);padding:13px 14px;margin-bottom:12px;
+    display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline
+  }
+  .smsum b{font-size:16px}
+  .smsum .k{font-size:11.5px;color:#a9c6e4}
+
+  /* ---------- baseline ---------- */
+  .baseline{
+    border:2px solid var(--gold);background:linear-gradient(180deg,#fffdf5,#fff);
+    border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden
+  }
+  .baseline .bl-top{
+    display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fdf3d7;color:#7a5a08;
+    font-size:12px;font-weight:800;letter-spacing:.02em
+  }
+  .baseline .bl-top .tag{background:var(--gold);color:#fff;padding:2px 8px;border-radius:999px;font-size:10.5px}
+  .baseline .bl-body{padding:12px 14px}
+  .baseline h3{margin:0 0 2px;font-size:16.5px}
+  .baseline .bl-room{font-size:12.5px;color:var(--sub);margin-bottom:10px}
+  .bl-cost{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+  .bl-cost .big{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--brand)}
+  .bl-cost .big small{font-size:12px;font-weight:600;color:var(--sub);margin-left:2px}
+  .bl-cost .alt{font-size:12.5px;color:var(--sub)}
+  .bl-note{font-size:12px;color:#8a6d1f;background:#fff8e3;border-radius:9px;padding:8px 10px;margin-top:10px}
+
+  /* ---------- cards ---------- */
+  .list{display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .card.closed{opacity:.62}
+  .thumb{position:relative;background:#dde5ee}
+  .thumb img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .badges{position:absolute;left:9px;top:9px;display:flex;gap:5px;flex-wrap:wrap;max-width:calc(100% - 18px)}
+  .bdg{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.94);color:#28405a}
+  .bdg.prem{background:#f4e2a8;color:#6b4e05}
+  .bdg.win{background:#fbdcd6;color:#8f2416}
+  .bdg.d30{background:#dfe9fb;color:#1b3f77}
+  .rank{position:absolute;right:9px;top:9px;background:rgba(15,47,79,.88);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px}
+  .card-body{padding:12px 14px 14px}
+  .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .card-top h3{margin:0;font-size:16.5px;letter-spacing:-.2px;line-height:1.25}
+  .card-top .loc{font-size:11.5px;color:var(--sub);margin-top:3px}
+  .cost{text-align:right;flex:0 0 auto}
+  .cost strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.4px;color:var(--brand);white-space:nowrap}
+  .cost span{font-size:10.5px;color:var(--sub);font-weight:700}
+  .cost.closed strong{color:#96a3b1;font-size:15px;white-space:normal}
+  .kindline{font-size:12px;color:#3d4b5a;margin-top:6px;font-weight:600}
+  .breakline{font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.45}
+  .diff{font-size:11.5px;font-weight:700;margin-top:5px}
+  .diff.up{color:var(--red)} .diff.down{color:var(--green)}
+
+  .quick4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+  .q4{border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;background:#fbfcfe;cursor:pointer}
+  .q4 b{display:block;font-size:10.5px;color:#4a5a6a;font-weight:700}
+  .q4 i{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--brand);margin-top:1px;letter-spacing:-.3px}
+  .q4.miss i{color:#b3bcc6;font-weight:700}
+  .q4.on{border-color:var(--brand);background:#eaf2fb}
+
+  .specs{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:10px}
+  .sp{font-size:11px;background:#f1f5f9;color:#40566e;border-radius:7px;padding:3px 7px;font-weight:600}
+  .sp.warn{background:#fdecea;color:#a13526}
+  .sp.ok{background:#e7f6ee;color:#116b4a}
+
+  .btns{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+  .btn{
+    flex:1 1 0;min-width:88px;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:9px 6px;font-size:12.5px;font-weight:700;color:#33506e;cursor:pointer;white-space:nowrap
+  }
+  .btn.main{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn:active{transform:scale(.99)}
+
+  /* ---------- detail ---------- */
+  .detail{display:none;border-top:1px solid var(--line);padding:13px 14px 16px;background:#fbfcfe}
+  .detail.open{display:block}
+  .detail h4{margin:0 0 8px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}
+  .rtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .rtab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:700;cursor:pointer;color:#3d4b5a;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rtab.on{background:#eaf2fb;border-color:var(--brand);color:var(--brand)}
+
+  .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  @media(min-width:560px){.cal{grid-template-columns:repeat(8,1fr)}}
+  .cd{border-radius:8px;padding:5px 3px;text-align:center;border:1px solid var(--line);background:#fff;line-height:1.15}
+  .cd b{display:block;font-size:11px;font-weight:800}
+  .cd em{display:block;font-style:normal;font-size:9.5px;color:var(--sub);margin-top:1px}
+  .cd i{display:block;font-style:normal;font-size:10.5px;font-weight:800;margin-top:2px;letter-spacing:-.2px}
+  .cd.sel{outline:2px solid var(--brand);outline-offset:0}
+  .cd.no{background:#f2f4f7;color:#a7b1bc}
+  .cd.no i{color:#a7b1bc}
+  .cd.yes i{color:var(--brand)}
+  .cd.free{background:#eaf7f0;border-color:#c8e8d7}
+  .cd.free i{color:#127a53}
+  .cd.weekend{background:#fff7f5}
+  .cd.weekend.free{background:#eaf7f0}
+
+  .roomrow{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;margin-bottom:7px}
+  .roomrow .rn{font-size:13px;font-weight:800;letter-spacing:-.2px}
+  .roomrow .rm{font-size:11.5px;color:var(--sub);margin-top:2px}
+  .roomrow .rc{font-size:12px;font-weight:800;color:var(--brand);margin-top:4px}
+  .roomrow .rc.no{color:#a7b1bc;font-weight:700}
+
+  .info-line{font-size:12px;color:#3d4b5a;margin-top:4px}
+  .info-line b{color:#28405a}
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+  .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+
+  /* ---------- table view ---------- */
+  .tblwrap{overflow:hidden}
+  table.cmp{width:100%;border-collapse:collapse;font-size:11.5px}
+  table.cmp th,table.cmp td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  table.cmp th:first-child,table.cmp td:first-child{text-align:left;white-space:normal;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+  table.cmp thead th{color:var(--sub);font-size:10.5px;font-weight:800;background:#f7f9fc}
+  table.cmp td.x{color:#b3bcc6}
+  table.cmp tr.base td{background:#fffdf3}
+
+  /* ---------- notes ---------- */
+  .notes{font-size:12px;color:#4a5a6a;line-height:1.65}
+  .notes h3{font-size:12.5px;margin:0 0 6px;color:#28405a}
+  .notes ul{margin:0;padding-left:16px}
+  .notes li{margin-bottom:4px}
+  .foot{font-size:11px;color:#8798a8;text-align:center;margin-top:18px;line-height:1.6}
+
+  .topbtn{
+    position:fixed;right:14px;bottom:16px;background:var(--brand);color:#fff;border:0;border-radius:999px;
+    padding:11px 14px;font-size:12.5px;font-weight:800;box-shadow:0 6px 18px rgba(16,32,48,.28);cursor:pointer;z-index:20
+  }
+  .empty{text-align:center;color:var(--sub);font-size:13px;padding:26px 10px}
+  @media(min-width:720px){
+    .hero h1{font-size:24px}
+    .card{display:grid;grid-template-columns:280px 1fr}
+    .thumb img{height:100%;aspect-ratio:auto;min-height:190px}
+    .detail{border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1>해피한 4인 숙소 비교 · 서울·경기 25곳</h1>
+    <p>2027년 1월 1박 2일 · 성인 4명(큰고모·작은고모 / 형·나) — 2인실 방 2개 또는 4인 1실</p>
+    <div class="meta">
+      <span id="genAt">수집 시각 —</span>
+      <span>출처 hhan.kr (이용권 예약 사이트)</span>
+      <span>추가금 = 객실 추가요금 + 인원 추가금</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 모드 -->
+  <section class="panel">
+    <div class="seg" id="modeSeg">
+      <button data-mode="two" class="on">2인실 방 2개 <small>큰고모·작은고모 / 형·나</small></button>
+      <button data-mode="one">4인 1실 <small>한 방에 4명</small></button>
+    </div>
+
+    <div class="chips" id="quickChips"></div>
+
+    <div class="rowsep"></div>
+    <div class="datepick">
+      <select id="dateSel" aria-label="날짜 선택"></select>
+      <span id="dateHint" style="font-size:12px;color:#5c6b7a"></span>
+    </div>
+
+    <div class="filters">
+      <select id="areaSel" class="grow" aria-label="지역 필터"></select>
+      <select id="sortSel" class="grow" aria-label="정렬"></select>
+      <label class="toggle"><input type="checkbox" id="cookChk"> 취사 가능만</label>
+      <label class="toggle" id="min4Wrap"><input type="checkbox" id="min4Chk" checked> 4인 이상 객실만</label>
+      <label class="toggle"><input type="checkbox" id="closedChk"> 예약 불가 숙소도 보기</label>
+    </div>
+  </section>
+
+  <div class="smsum" id="smsum"></div>
+
+  <!-- 기준 숙소 -->
+  <section class="baseline" id="baseline"></section>
+
+  <!-- 목록 -->
+  <div class="list" id="list"></div>
+
+  <!-- 날짜 비교표 -->
+  <section class="panel" style="margin-top:14px">
+    <h2>토·일 4개 날짜 한눈에 비교</h2>
+    <p style="margin:-4px 0 10px;font-size:11.5px;color:#5c6b7a" id="cmpNote"></p>
+    <div class="tblwrap"><table class="cmp" id="cmpTbl"></table></div>
+  </section>
+
+  <section class="panel notes">
+    <h3>계산 방식 · 읽는 법</h3>
+    <ul>
+      <li><b>이용권</b>이 기본 숙박비를 커버하므로, 위 금액은 <b>실제로 더 내는 추가금</b>입니다. 해피한 달력에 표시되는 금액이 ‘객실 추가요금(1박)’입니다.</li>
+      <li><b>2인실 방 2개</b> 모드 = 2인 기준 객실 2개 값. <b>같은 타입 2실</b>은 해피한 예약 화면에서 방개수 2로 견적이 잡히는 경우만 가능 표시(재고 1실이면 불가). 같은 타입 2실이 안 되면 <b>서로 다른 타입 1실씩</b> 조합으로 계산합니다.</li>
+      <li><b>4인 1실</b> 모드 = 한 객실에 4명. 기준인원 초과분은 1인 1박당 인원추가금으로 더했습니다.</li>
+      <li>요금은 <b>1박 기준</b>입니다. 일요일 입실은 주중 요금, 토요일 입실은 주말 요금이 적용됩니다(사이트 달력 기준).</li>
+      <li>‘마감’은 그 날짜에 그 객실타입 예약이 불가하다는 뜻이고, 금액이 표시되지 않은 날은 <b>추가요금 0원</b>입니다.</li>
+      <li>재고·요금은 수시로 바뀝니다. 예약 전 해피한 화면에서 한 번 더 확인하세요.</li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    개인정보(이용권번호·예약내역) 없이 숙소·객실·요금 정보만 담았습니다.<br>
+    이미지·요금 출처: 해피한(hhan.kr) · <span id="genAt2"></span>
+  </div>
+</div>
+
+<button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲ 위로</button>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const D = window.STAY_DATA;
+  const DATES = D.dates, WD = D.wd;
+  const QUICK = ['2027-01-02','2027-01-03','2027-01-09','2027-01-10'];
+  const BASE_ID = 'ofutkrmzfa', BASE_ROOM = '3269';
+  const AREA_LABEL = ['전체','강화','가평','양평','영종도·송도','기타'];
+
+  const state = { mode:'two', date:'2027-01-03', area:'전체', sort:'price', cook:false, min4:true, closed:false, open:{} , rt:{}};
+
+  /* ---------- helpers ---------- */
+  const won = n => n.toLocaleString('ko-KR') + '원';
+  const man = n => {
+    if(n === 0) return '0원';
+    if(n < 10000) return n.toLocaleString('ko-KR') + '원';
+    const v = n/10000;
+    return (Number.isInteger(v) ? v : v.toFixed(1)).toString() + '만';
+  };
+  const shortName = s => s.replace(/^\d+\./,'').replace(/_/g,' ').trim();
+  const dLabel = d => {
+    const [,m,dd] = d.split('-');
+    return (+m) + '/' + (+dd);
+  };
+  const dFull = d => {
+    const [y,m,dd] = d.split('-');
+    return y + '-' + m + '-' + dd + '(' + WD[d] + ')';
+  };
+  const weekend = d => WD[d] === '토' || WD[d] === '일';
+  const naverMap = l => 'https://map.naver.com/p/search/' + encodeURIComponent(l.name + ' ' + (l.addr||''));
+  const hhanUrl = l => 'https://hhan.kr/shop/home.php?go=rev_make_info_new&sang_id=' + l.id;
+
+  /* ---------- 계산 ---------- */
+  function oneRoom(r, d){                 // 4명 1실
+    const c = r.cal[d]; if(!c || !c[0]) return null;
+    if(r.max < 4) return null;
+    const ex = Math.max(0, 4 - r.std);
+    if(ex > 0 && !r.fee) return null;
+    const fee = r.fee || 0;
+    return { cost: (c[1]||0) + fee*ex, sur:(c[1]||0), ex:ex, fee:fee, rate:2 };
+  }
+  function twoRoomsSame(r, d){            // 같은 타입 2실 (2인씩)
+    const c = r.cal[d]; if(!c || !c[0]) return null;
+    if(r.max < 2) return null;
+    if(!(r.two && r.two[d])) return null;
+    const ex = Math.max(0, 2 - r.std);
+    if(ex > 0 && !r.fee) return null;
+    const fee = r.fee || 0, per = (c[1]||0) + fee*ex;
+    return { cost: per*2, per:per, sur:(c[1]||0), ex:ex, fee:fee };
+  }
+  function oneRoomTwo(r, d){              // 2인 1실 (조합용)
+    const c = r.cal[d]; if(!c || !c[0]) return null;
+    if(r.max < 2) return null;
+    const ex = Math.max(0, 2 - r.std);
+    if(ex > 0 && !r.fee) return null;
+    const fee = r.fee || 0;
+    return { cost:(c[1]||0) + fee*ex, sur:(c[1]||0), ex:ex, fee:fee };
+  }
+
+  function optionFor(l, d, mode){
+    mode = mode || state.mode;
+    if(mode === 'one'){
+      let best = null;
+      l.rooms.forEach(r => {
+        const v = oneRoom(r, d);
+        if(v && (!best || v.cost < best.cost)) best = { cost:v.cost, kind:'one', rooms:[r], parts:[v] };
+      });
+      return best;
+    }
+    const cands = [];
+    l.rooms.forEach(r => {
+      const v = twoRoomsSame(r, d);
+      if(v) cands.push({ cost:v.cost, kind:'same', rooms:[r], parts:[v] });
+    });
+    const ok = l.rooms.map(r => ({r, v:oneRoomTwo(r, d)})).filter(x => x.v);
+    for(let i=0;i<ok.length;i++)for(let j=i+1;j<ok.length;j++){
+      cands.push({ cost: ok[i].v.cost + ok[j].v.cost, kind:'mix',
+                   rooms:[ok[i].r, ok[j].r], parts:[ok[i].v, ok[j].v] });
+    }
+    if(!cands.length) return null;
+    cands.sort((a,b) => a.cost - b.cost || (a.kind === 'same' ? -1 : 1));
+    return cands[0];
+  }
+
+  const baseLodge = () => D.lodges.find(l => l.id === BASE_ID);
+  const baseRoom  = () => baseLodge().rooms.find(r => r.id === BASE_ROOM);
+  function baseOption(d, mode){
+    mode = mode || state.mode;
+    const r = baseRoom();
+    if(mode === 'one'){ const v = oneRoom(r, d); return v ? {cost:v.cost} : null; }
+    const v = twoRoomsSame(r, d); return v ? {cost:v.cost, kind:'same'} : null;
+  }
+
+  function kindText(opt, mode){
+    if(!opt) return { kind:'', brk:'' };
+    if(mode === 'one'){
+      const r = opt.rooms[0], v = opt.parts[0];
+      let brk = '객실추가 ' + man(v.sur);
+      if(v.ex) brk += ' + 인원추가 ' + man(v.fee) + '×' + v.ex + '인';
+      return { kind:'4인 1실 · ' + shortName(r.name), brk: brk };
+    }
+    if(opt.kind === 'same'){
+      const r = opt.rooms[0], v = opt.parts[0];
+      let brk = '객실추가 ' + man(v.sur) + '×2실';
+      if(v.ex) brk += ' + 인원추가 ' + man(v.fee) + '×' + v.ex + '인×2실';
+      return { kind:'같은 타입 2실 · ' + shortName(r.name), brk: brk };
+    }
+    const a = opt.rooms[0], b = opt.rooms[1];
+    return { kind:'서로 다른 타입 1실씩', brk: shortName(a.name) + ' ' + man(opt.parts[0].cost) + ' + ' + shortName(b.name) + ' ' + man(opt.parts[1].cost) };
+  }
+
+  function daysAvailable(l, mode){
+    return DATES.filter(d => optionFor(l, d, mode)).length;
+  }
+
+  /* ---------- controls ---------- */
+  function buildQuick(){
+    const box = document.getElementById('quickChips'); box.innerHTML = '';
+    QUICK.forEach(d => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (state.date === d ? ' on' : '');
+      b.innerHTML = dLabel(d) + '<span>' + WD[d] + '요일</span>';
+      b.onclick = () => { state.date = d; render(); };
+      box.appendChild(b);
+    });
+    const b = document.createElement('button');
+    b.className = 'chip' + (QUICK.indexOf(state.date) < 0 ? ' on' : '');
+    b.innerHTML = '다른 날<span>1/1~1/16</span>';
+    b.onclick = () => { document.getElementById('dateSel').focus(); };
+    box.appendChild(b);
+  }
+  function buildSelects(){
+    const ds = document.getElementById('dateSel'); ds.innerHTML = '';
+    DATES.forEach(d => {
+      const o = document.createElement('option'); o.value = d;
+      o.textContent = dFull(d) + (weekend(d) ? '' : ' 주중');
+      ds.appendChild(o);
+    });
+    ds.value = state.date;
+    ds.onchange = () => { state.date = ds.value; render(); };
+
+    const as = document.getElementById('areaSel'); as.innerHTML = '';
+    AREA_LABEL.forEach(a => {
+      const o = document.createElement('option'); o.value = a; o.textContent = '지역: ' + a;
+      as.appendChild(o);
+    });
+    as.onchange = () => { state.area = as.value; render(); };
+
+    const ss = document.getElementById('sortSel'); ss.innerHTML = '';
+    [['price','정렬: 추가금 낮은순'],['size','정렬: 평수 넓은순'],['diff','정렬: 기준 숙소와 가까운순'],['days','정렬: 예약 가능일 많은순']]
+      .forEach(([v,t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; ss.appendChild(o); });
+    ss.onchange = () => { state.sort = ss.value; render(); };
+
+    document.getElementById('cookChk').onchange = e => { state.cook = e.target.checked; render(); };
+    const m4 = document.getElementById('min4Chk');
+    m4.onchange = e => { state.min4 = e.target.checked; render(); };
+    document.getElementById('closedChk').onchange = e => { state.closed = e.target.checked; render(); };
+  }
+
+  /* ---------- baseline ---------- */
+  function renderBaseline(){
+    const l = baseLodge(), r = baseRoom();
+    const one = baseOption(state.date, 'one'), two = baseOption(state.date, 'two');
+    const cur = state.mode === 'two' ? two : one;
+    const el = document.getElementById('baseline');
+    const dstr = dLabel(state.date) + '(' + WD[state.date] + ')';
+    el.innerHTML =
+      '<div class="bl-top"><span class="tag">기준</span> 비교 기준 숙소 · ' + dstr + ' 1박</div>' +
+      '<div class="bl-body">' +
+        '<h3>' + l.name + '</h3>' +
+        '<div class="bl-room">' + l.area + ' · ' + shortName(r.name) + ' · 기준 ' + r.std + '인 / 최대 ' + r.max + '인 · ' + (r.sqm||'-') + '㎡ (' + (r.py||'-') + '평)</div>' +
+        '<div class="bl-cost">' +
+          '<div class="big">' + (cur ? won(cur.cost) : '예약 불가') + '<small>' + (state.mode === 'two' ? '2인실 2개 합계' : '4인 1실 합계') + '</small></div>' +
+          '<div class="alt">4인 1실 <b>' + (one ? won(one.cost) : '—') + '</b> · 2인실 2개 <b>' + (two ? won(two.cost) : '—') + '</b></div>' +
+        '</div>' +
+        (state.mode === 'two' && !two ? '<div class="bl-note">이 날짜는 ' + shortName(r.name) + ' 재고가 1실뿐이라 방 2개 예약이 안 됩니다(해피한 견적 확인). 아래 목록은 2실이 가능한 숙소만 금액이 표시됩니다.</div>' : '') +
+        (state.mode === 'one' && !one ? '<div class="bl-note">이 날짜는 4인 1실 예약이 불가합니다(마감 또는 최대인원 부족).</div>' : '') +
+        '<div class="quick4" style="margin-top:12px">' + QUICK.map(d => {
+          const o = baseOption(d);
+          return '<div class="q4' + (o ? '' : ' miss') + (state.date === d ? ' on' : '') + '" onclick="__pick(\'' + d + '\')"><b>' + dLabel(d) + ' ' + WD[d] + '</b><i>' + (o ? man(o.cost) : '불가') + '</i></div>';
+        }).join('') + '</div>' +
+      '</div>';
+  }
+
+  /* ---------- card ---------- */
+  function cardHTML(l, opt, rank){
+    const dstr = dLabel(state.date) + '(' + WD[state.date] + ')';
+    const kt = kindText(opt, state.mode);
+    const bopt = baseOption(state.date);
+    let diff = '';
+    if(opt && bopt){
+      const d = opt.cost - bopt.cost;
+      if(d === 0) diff = '<div class="diff">기준 숙소와 같은 금액</div>';
+      else if(d > 0) diff = '<div class="diff up">기준(낙조캐슬 업글형1)보다 ' + won(d) + ' 비쌈</div>';
+      else diff = '<div class="diff down">기준(낙조캐슬 업글형1)보다 ' + won(-d) + ' 저렴</div>';
+    } else if(opt && !bopt){
+      diff = '<div class="diff" style="color:#8798a8">기준 숙소는 이 날짜 2실 불가</div>';
+    }
+
+    const roomForSpec = opt ? opt.rooms[0] : l.rooms[0];
+    const maxSqm = opt ? Math.max.apply(null, opt.rooms.map(r => r.sqm||0)) : Math.max.apply(null, l.rooms.map(r => r.sqm||0));
+    const cookOK = opt ? opt.rooms.every(r => r.cook === '가능') : l.rooms.some(r => r.cook === '가능');
+    const petOK = opt ? opt.rooms.every(r => r.pet === '가능') : false;
+
+    const sp = [];
+    sp.push('<span class="sp">기준 ' + roomForSpec.std + '인/최대 ' + roomForSpec.max + '인</span>');
+    if(maxSqm) sp.push('<span class="sp">' + maxSqm + '㎡ (' + (maxSqm/3.3058).toFixed(1) + '평)</span>');
+    sp.push('<span class="sp ' + (cookOK ? 'ok' : 'warn') + '">취사 ' + (cookOK ? '가능' : '불가') + '</span>');
+    sp.push('<span class="sp ' + (petOK ? 'ok' : '') + '">반려동물 ' + (petOK ? '가능' : '불가') + '</span>');
+    if(roomForSpec.cin) sp.push('<span class="sp">입실 ' + roomForSpec.cin.replace('오후 ','').replace('~','~') + '</span>');
+
+    const badges = [];
+    if(l.premium) badges.push('<span class="bdg prem">프리미엄</span>');
+    if(l.pre30) badges.push('<span class="bdg d30">30일 전 예약</span>');
+    if(/동절기|미운영/.test(l.notice || '')) badges.push('<span class="bdg win">동절기 안내</span>');
+
+    const isOpen = !!state.open[l.id];
+    const q4 = QUICK.map(d => {
+      const o = optionFor(l, d);
+      return '<div class="q4' + (o ? '' : ' miss') + (state.date === d ? ' on' : '') + '" onclick="__pick(\'' + d + '\')"><b>' + dLabel(d) + ' ' + WD[d] + '</b><i>' + (o ? man(o.cost) : '마감') + '</i></div>';
+    }).join('');
+
+    return '<article class="card' + (opt ? '' : ' closed') + '" id="card-' + l.id + '">' +
+      '<div class="thumb"><img src="' + l.img + '" alt="' + l.name + '" loading="lazy">' +
+        '<div class="badges">' + badges.join('') + '</div>' +
+        (rank && opt ? '<div class="rank">' + rank + '위</div>' : '') +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="card-top">' +
+          '<div><h3>' + l.name + '</h3><div class="loc">' + l.area + (l.tagline ? ' · ' + l.tagline : '') + '</div></div>' +
+          (opt
+            ? '<div class="cost"><strong>' + won(opt.cost) + '</strong><span>' + (state.mode === 'two' ? '2인실 2개' : '4인 1실') + ' · ' + dstr + '</span></div>'
+            : '<div class="cost closed"><strong>' + dstr + ' 예약 불가</strong><span>다른 날짜를 확인하세요</span></div>') +
+        '</div>' +
+        (opt ? '<div class="kindline">' + kt.kind + '</div><div class="breakline">' + kt.brk + '</div>' + diff
+             : '<div class="breakline" style="margin-top:6px">' + (state.mode === 'two' ? '2인실 2개' : '4인 1실') + ' 조건을 만족하는 객실이 이 날짜에 없습니다.</div>') +
+        '<div class="quick4">' + q4 + '</div>' +
+        '<div class="specs">' + sp.join('') + '</div>' +
+        (l.notice ? '<div class="breakline" style="color:#8f2416;margin-top:7px">※ ' + l.notice + '</div>' : '') +
+        '<div class="btns">' +
+          '<button class="btn main" onclick="__toggle(\'' + l.id + '\')">' + (isOpen ? '상세 닫기' : '객실·달력 상세') + '</button>' +
+          '<a class="btn" href="' + naverMap(l) + '" target="_blank" rel="noopener">네이버 지도</a>' +
+          '<a class="btn" href="' + hhanUrl(l) + '" target="_blank" rel="noopener">해피한에서 보기</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="detail' + (isOpen ? ' open' : '') + '" id="detail-' + l.id + '"></div>' +
+    '</article>';
+  }
+
+  function detailHTML(l){
+    const active = state.rt[l.id] || (optionFor(l, state.date) ? optionFor(l, state.date).rooms[0].id : l.rooms[0].id);
+    const room = l.rooms.find(r => r.id === active) || l.rooms[0];
+
+    const rooms = l.rooms.map(r => {
+      const one = oneRoom(r, state.date), two = twoRoomsSame(r, state.date), two1 = oneRoomTwo(r, state.date);
+      let costTxt = '';
+      if(state.mode === 'two'){
+        if(two) costTxt = '<div class="rc">방 2개 ' + won(two.cost) + ' <span style="font-weight:600;color:#5c6b7a">(1실 ' + won(two.per) + ')</span></div>';
+        else if(two1) costTxt = '<div class="rc">1실 ' + won(two1.cost) + ' <span style="font-weight:600;color:#5c6b7a">· 같은 타입 2실 불가(재고 1실)</span></div>';
+        else costTxt = '<div class="rc no">이 날짜 마감</div>';
+      } else {
+        costTxt = one ? '<div class="rc">4인 1실 ' + won(one.cost) + '</div>' : '<div class="rc no">4인 1실 불가(마감 또는 최대 ' + r.max + '인)</div>';
+      }
+      return '<div class="roomrow">' +
+        '<div class="rn">' + r.name + '</div>' +
+        '<div class="rm">기준 ' + r.std + '인 / 최대 ' + r.max + '인 · ' + (r.sqm||'-') + '㎡(' + (r.py||'-') + '평) · 인원추가 ' + (r.fee ? won(r.fee)+'/인·1박' : '없음') + '</div>' +
+        '<div class="rm">' + (r.shape || '') + '</div>' +
+        '<div class="rm">취사 ' + (r.cook||'-') + ' · 반려동물 ' + (r.pet||'-') + ' · 결제 ' + (r.pay||'-') + '</div>' +
+        costTxt + '</div>';
+    }).join('');
+
+    const cal = DATES.map(d => {
+      const c = room.cal[d];
+      const avail = c && c[0];
+      const p = c ? c[1] : null;
+      const cls = ['cd'];
+      if(!avail) cls.push('no'); else { cls.push('yes'); if((p||0) === 0) cls.push('free'); if(weekend(d)) cls.push('weekend'); }
+      if(d === state.date) cls.push('sel');
+      return '<div class="' + cls.join(' ') + '"><b>' + dLabel(d) + '</b><em>' + WD[d] + '</em><i>' +
+        (avail ? ((p||0) === 0 ? '0원' : man(p)) : (c && c[2] ? c[2] : '마감')) + '</i></div>';
+    }).join('');
+
+    const tabs = l.rooms.map(r =>
+      '<button class="rtab' + (r.id === room.id ? ' on' : '') + '" onclick="__rtab(\'' + l.id + '\',\'' + r.id + '\')">' + shortName(r.name) + '</button>'
+    ).join('');
+
+    const gal = (l.gallery || []).map(src => '<img src="' + src + '" alt="' + l.name + ' 사진" loading="lazy">').join('');
+
+    return '<h4>객실 ' + l.rooms.length + '종 · ' + dLabel(state.date) + '(' + WD[state.date] + ') 기준</h4>' +
+      rooms +
+      '<h4 style="margin-top:14px">객실별 1월 달력 <span style="font-weight:500">(숫자 = 객실 추가요금/1박)</span></h4>' +
+      '<div class="rtabs">' + tabs + '</div>' +
+      '<div class="cal">' + cal + '</div>' +
+      '<h4 style="margin-top:14px">숙소 정보</h4>' +
+      '<div class="info-line"><b>주소</b> ' + (l.addr || '—') + '</div>' +
+      '<div class="info-line"><b>전화</b> ' + (l.tel || '—') + '</div>' +
+      (l.homepage ? '<div class="info-line"><b>홈페이지</b> <a href="' + l.homepage + '" target="_blank" rel="noopener">' + l.homepage + '</a></div>' : '') +
+      (l.list_note ? '<div class="info-line"><b>제휴 안내</b> ' + l.list_note + '</div>' : '') +
+      '<div class="info-line"><b>입실/퇴실</b> ' + (room.cin||'—') + ' / ' + (room.cout||'—') + '</div>' +
+      (gal ? '<div class="gal">' + gal + '</div>' : '');
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    buildQuick();
+    document.getElementById('dateSel').value = state.date;
+    document.getElementById('dateHint').textContent =
+      dFull(state.date) + (weekend(state.date) ? ' · ' + (WD[state.date]==='일' ? '주중 요금 적용' : '주말 요금 적용') : ' · 주중');
+    document.getElementById('min4Wrap').style.display = state.mode === 'one' ? 'flex' : 'none';
+
+    document.querySelectorAll('#modeSeg button').forEach(b =>
+      b.classList.toggle('on', b.dataset.mode === state.mode));
+
+    renderBaseline();
+
+    // 목록 계산
+    let rows = D.lodges.map(l => ({ l, opt: optionFor(l, state.date) }));
+
+    // 필터
+    if(state.area !== '전체') rows = rows.filter(x => x.l.group === state.area);
+    if(state.cook) rows = rows.filter(x => x.opt ? x.opt.rooms.every(r => r.cook === '가능') : false);
+    if(state.mode === 'one' && state.min4) rows = rows.filter(x => x.opt ? true : false);
+    if(!state.closed) rows = rows.filter(x => !!x.opt || x.l.id === BASE_ID);
+
+    // 정렬
+    const bopt = baseOption(state.date);
+    rows.sort((A,B) => {
+      const a = A.opt, b = B.opt;
+      if(!a && b) return 1; if(a && !b) return -1;
+      if(!a && !b) return 0;
+      if(state.sort === 'price') return a.cost - b.cost;
+      if(state.sort === 'size'){
+        const av = Math.max.apply(null, a.rooms.map(r => r.sqm||0));
+        const bv = Math.max.apply(null, b.rooms.map(r => r.sqm||0));
+        return bv - av || a.cost - b.cost;
+      }
+      if(state.sort === 'diff'){
+        const ad = bopt ? Math.abs(a.cost - bopt.cost) : a.cost;
+        const bd = bopt ? Math.abs(b.cost - bopt.cost) : b.cost;
+        return ad - bd;
+      }
+      if(state.sort === 'days') return daysAvailable(B.l) - daysAvailable(A.l) || a.cost - b.cost;
+      return 0;
+    });
+
+    // 요약
+    const avail = rows.filter(x => x.opt);
+    const cheapest = avail.slice().sort((a,b) => a.opt.cost - b.opt.cost)[0];
+    const elS = document.getElementById('smsum');
+    elS.innerHTML =
+      '<div><span class="k">' + dFull(state.date) + ' · ' + (state.mode === 'two' ? '2인실 방 2개' : '4인 1실') + '</span><br>' +
+      '<b>예약 가능 ' + avail.length + '곳</b>' +
+      (cheapest ? ' <span class="k">최저</span> <b>' + won(cheapest.opt.cost) + '</b> <span class="k">' + cheapest.l.name + '</span>' : '') +
+      (bopt ? ' <span class="k">· 기준 낙조캐슬 ' + won(bopt.cost) + '</span>' : ' <span class="k">· 기준 낙조캐슬 2실 불가</span>') +
+      '</div>';
+
+    // 카드
+    let rank = 0;
+    const html = rows.map(x => {
+      if(x.opt) rank++;
+      return cardHTML(x.l, x.opt, x.opt ? rank : 0);
+    }).join('');
+    document.getElementById('list').innerHTML = html || '<div class="empty">조건에 맞는 숙소가 없습니다. 필터를 풀어 보세요.</div>';
+
+    // 상세 내용 채우기
+    rows.forEach(x => {
+      const el = document.getElementById('detail-' + x.l.id);
+      if(el && x.l) el.innerHTML = detailHTML(x.l);
+    });
+
+    renderCmp(bopt);
+  }
+
+  function renderCmp(bopt){
+    const head = '<thead><tr><th>숙소</th>' + QUICK.map(d => '<th>' + dLabel(d) + '<br>' + WD[d] + '</th>').join('') + '</tr></thead>';
+    let rows = D.lodges.slice();
+    if(state.area !== '전체') rows = rows.filter(l => l.group === state.area);
+    const body = rows.map(l => {
+      const cells = QUICK.map(d => {
+        const o = optionFor(l, d);
+        return '<td class="' + (o ? '' : 'x') + '">' + (o ? man(o.cost) : '—') + '</td>';
+      }).join('');
+      return '<tr class="' + (l.id === BASE_ID ? 'base' : '') + '"><td>' + l.name + '</td>' + cells + '</tr>';
+    }).join('');
+    document.getElementById('cmpTbl').innerHTML = head + '<tbody>' + body + '</tbody>';
+    document.getElementById('cmpNote').textContent =
+      (state.mode === 'two' ? '2인실 방 2개 합계' : '4인 1실 합계') + ' · 1박 기준 · 토요일은 주말 요금, 일요일은 주중 요금이 적용된 실제 달력 금액입니다.';
+  }
+
+  /* ---------- global hooks ---------- */
+  window.__pick = function(d){ state.date = d; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  window.__toggle = function(id){
+    state.open[id] = !state.open[id];
+    const el = document.getElementById('detail-' + id);
+    const card = document.getElementById('card-' + id);
+    el.classList.toggle('open', !!state.open[id]);
+    card.querySelector('.btn.main').textContent = state.open[id] ? '상세 닫기' : '객실·달력 상세';
+  };
+  window.__rtab = function(lid, rid){
+    state.rt[lid] = rid;
+    const l = D.lodges.find(x => x.id === lid);
+    document.getElementById('detail-' + lid).innerHTML = detailHTML(l);
+  };
+
+  /* ---------- init ---------- */
+  document.querySelectorAll('#modeSeg button').forEach(b => {
+    b.onclick = () => { state.mode = b.dataset.mode; state.open = {}; render(); };
+  });
+  document.getElementById('genAt').textContent = '수집 ' + D.generated;
+  document.getElementById('genAt2').textContent = '수집 ' + D.generated;
+  buildSelects();
+  render();
+})();
+</script>
+</body>
+</html>

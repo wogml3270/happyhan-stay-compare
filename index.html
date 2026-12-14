@@ -649,9 +649,9 @@
   }
 
   /* ---------- helpers ---------- */
-  const pad2 = n => (n < 10 ? '0' : '') + n;
-  const ymd = dt => dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
-  const todayStr = () => ymd(new Date());
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function ymd(dt){ return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()); }
+  function todayStr(){ return ymd(new Date()); }
   const DOW = ['일','월','화','수','목','금','토'];
   function wdOf(d){ return WD[d] || DOW[new Date(d + 'T00:00:00').getDay()]; }
   function dateAvail(d){ return D.lodges.some(l => l.rooms.some(r => r.cal[d] && r.cal[d][0])); }

@@ -1156,9 +1156,14 @@
       (freeN ? ' <span class="k">무료 0원</span> <b>' + freeN + '곳</b>' : '') +
       (cheapest ? ' <span class="k">최저</span> <b>' + won(cheapest.opt.cost) + '</b> <span class="k">' + esc(cheapest.l.name) + '</span>' : '') +
       '</div>' +
-      (avail.length ? '' : '<div class="k" style="font-size:12px;line-height:1.45">이 날짜는 예약 가능한 숙소가 없어요' +
-        ((EXPIRY && state.date > EXPIRY) ? ' (이용권 만료 이후 날짜)' : (dateAvail(state.date) ? '' : ' (수집 시점 기준 마감·미오픈)')) +
-        ' — 다른 날짜를 골라 보세요.</div>');
+      (avail.length || (dateAvail(state.date) && !(EXPIRY && state.date > EXPIRY)) ? '' : '<div class="k" style="font-size:12px;line-height:1.55">이 날짜는 예약 가능한 숙소가 없어요' +
+        ((EXPIRY && state.date > EXPIRY) ? ' (이용권 만료 이후 날짜)' : ' (수집 시점 기준 마감·미오픈)') +
+        ' — 다른 날짜를 골라 보세요.' +
+        ((EXPIRY && state.date > EXPIRY) ? '' : (function(){
+          const nx = DATES.filter(d => d >= state.date).find(d => dateAvail(d));
+          return nx ? ' <button type="button" onclick="__pick(\'' + nx + '\')" style="margin-left:4px;border:1px solid #4d7fb5;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:800;cursor:pointer">' + dLabel(nx) + '(' + wdOf(nx) + ')로 보기</button>' : '';
+        })()) +
+        '</div>');
     const freeChipN = document.querySelector('#freeChip span');
     if(freeChipN) freeChipN.textContent = freeN ? freeN + '곳' : '없음';
 
@@ -1193,7 +1198,10 @@
   function renderCmp(){
     const head = '<thead><tr><th>숙소</th>' + QUICK.map(d => '<th>' + dLabel(d) + '<br>' + wdOf(d) + '</th>').join('') + '</tr></thead>';
     let rows = D.lodges.slice();
+    const qq = state.q.trim().toLowerCase();
+    if(qq) rows = rows.filter(l => matchLodge(l, qq));
     if(state.area !== '전체') rows = rows.filter(l => l.group === state.area);
+    if(state.prem) rows = rows.filter(l => l.premium === true);
     const body = rows.map(l => {
       const cells = QUICK.map(d => {
         const o = optionFor(l, d);

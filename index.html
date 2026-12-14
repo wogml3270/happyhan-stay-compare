@@ -655,6 +655,17 @@
   const DOW = ['일','월','화','수','목','금','토'];
   function wdOf(d){ return WD[d] || DOW[new Date(d + 'T00:00:00').getDay()]; }
   function dateAvail(d){ return D.lodges.some(l => l.rooms.some(r => r.cal[d] && r.cal[d][0])); }
+  // 예약 가능한 가장 가까운 날짜(앞→뒤, 그다음 뒤→앞)
+  function nearestAvailDate(from){
+    const i = DATES.indexOf(from);
+    if(i < 0) return null;
+    for(let k = 1; k < DATES.length; k++){
+      const b = DATES[i + k], a = DATES[i - k];
+      if(b && dateAvail(b)) return b;
+      if(a && dateAvail(a)) return a;
+    }
+    return null;
+  }
   // 기본 날짜: 오늘(범위 밖이면 가장 가까운 끝)부터 실제 예약 가능한 첫 날짜
   function defaultDate(){
     const t = todayStr();
@@ -1156,14 +1167,14 @@
       (freeN ? ' <span class="k">무료 0원</span> <b>' + freeN + '곳</b>' : '') +
       (cheapest ? ' <span class="k">최저</span> <b>' + won(cheapest.opt.cost) + '</b> <span class="k">' + esc(cheapest.l.name) + '</span>' : '') +
       '</div>' +
-      (avail.length || (dateAvail(state.date) && !(EXPIRY && state.date > EXPIRY)) ? '' : '<div class="k" style="font-size:12px;line-height:1.55">이 날짜는 예약 가능한 숙소가 없어요' +
-        ((EXPIRY && state.date > EXPIRY) ? ' (이용권 만료 이후 날짜)' : ' (수집 시점 기준 마감·미오픈)') +
-        ' — 다른 날짜를 골라 보세요.' +
-        ((EXPIRY && state.date > EXPIRY) ? '' : (function(){
-          const nx = DATES.filter(d => d >= state.date).find(d => dateAvail(d));
-          return nx ? ' <button type="button" onclick="__pick(\'' + nx + '\')" style="margin-left:4px;border:1px solid #4d7fb5;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:800;cursor:pointer">' + dLabel(nx) + '(' + wdOf(nx) + ')로 보기</button>' : '';
-        })()) +
-        '</div>');
+      (avail.length || (dateAvail(state.date) && !(EXPIRY && state.date > EXPIRY)) ? '' : (function(){
+        const nx = nearestAvailDate(state.date);
+        return '<div class="k" style="font-size:12px;line-height:1.55">이 날짜는 예약 가능한 숙소가 없어요' +
+          ((EXPIRY && state.date > EXPIRY) ? ' (이용권 만료 이후 날짜)' : ' (수집 시점 기준 마감·미오픈)') +
+          ' — 다른 날짜를 골라 보세요.' +
+          (nx ? ' <button type="button" onclick="__pick(\'' + nx + '\')" style="margin-left:4px;border:1px solid #4d7fb5;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:800;cursor:pointer">' + dLabel(nx) + '(' + wdOf(nx) + ')로 보기</button>' : '') +
+          '</div>';
+      })());
     const freeChipN = document.querySelector('#freeChip span');
     if(freeChipN) freeChipN.textContent = freeN ? freeN + '곳' : '없음';
 
@@ -1173,9 +1184,12 @@
       if(x.opt) rank++;
       return cardHTML(x.l, x.opt, x.opt ? rank : 0);
     }).join('');
+    const noDate = !dateAvail(state.date) || (EXPIRY && state.date > EXPIRY);
+    const nx = noDate ? nearestAvailDate(state.date) : null;
     document.getElementById('list').innerHTML = html || '<div class="empty">' +
       (state.favOnly && !state.favs.size ? '찜한 숙소가 없어요. 카드의 🤍 찜을 눌러 담아 보세요.'
         : state.q.trim() ? '‘' + esc(state.q.trim()) + '’ 검색 결과가 없어요. 다른 이름으로 찾아 보세요.'
+        : noDate ? '이 날짜는 예약 가능한 숙소가 없어요' + (nx ? '<br><button type="button" class="btn main" style="margin-top:10px;max-width:220px;display:inline-block" onclick="__pick(\'' + nx + '\')">' + dLabel(nx) + '(' + wdOf(nx) + ')로 보기</button>' : '')
         : state.free ? '이 날짜·모드에는 추가금 0원 숙소가 없어요. 날짜나 모드를 바꿔 보세요.'
         : '조건에 맞는 숙소가 없습니다. 필터를 풀어 보세요.') + '</div>';
 

@@ -676,20 +676,14 @@
     }
     return start;
   }
-  // 선택한 날짜 기준 가장 가까운 주말 4개(토·일 ×2)
+  // 선택한 날짜 기준 가장 가까운 주말 4개(토·일) — 예약 가능한 주말을 우선
   function quickDates(base){
-    const d = new Date((base || D0) + 'T00:00:00');
-    const dow = d.getDay();
-    const sat = new Date(d); sat.setDate(d.getDate() + (dow === 0 ? -1 : 6 - dow));
-    const out = [];
-    for(let w = 0; w < 4 && out.length < 4; w++){
-      [0, 1].forEach(off => {
-        const x = new Date(sat); x.setDate(sat.getDate() + w * 7 + off);
-        const k = ymd(x);
-        if(k >= D0 && k <= D1 && out.length < 4 && out.indexOf(k) < 0) out.push(k);
-      });
-    }
-    return out;
+    const ref = new Date((base || D0) + 'T00:00:00').getTime();
+    const wk = DATES.filter(d => { const w = wdOf(d); return w === '토' || w === '일'; });
+    const av = wk.filter(dateAvail);
+    const pool = av.length >= 4 ? av : wk;
+    pool.sort((a, b) => Math.abs(new Date(a + 'T00:00:00').getTime() - ref) - Math.abs(new Date(b + 'T00:00:00').getTime() - ref));
+    return pool.slice(0, 4).sort();
   }
 
   const won = n => n.toLocaleString('ko-KR') + '원';
